@@ -1,4 +1,4 @@
-import { TextareaType } from '../types';
+import type { TextareaType } from '../types';
 import React from 'react';
 
 const Textarea: React.FC<TextareaType> = ({

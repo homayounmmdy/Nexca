@@ -1,4 +1,4 @@
-import { InputType } from '../types';
+import type { InputType } from '../types';
 import React from 'react';
 
 const Input: React.FC<InputType> = ({

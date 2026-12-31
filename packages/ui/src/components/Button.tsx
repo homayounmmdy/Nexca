@@ -1,5 +1,5 @@
 import React from "react";
-import { ButtonType } from "../types";
+import type { ButtonType } from "../types";
 
 /**
  * A customizable button component that supports predefined color styles
