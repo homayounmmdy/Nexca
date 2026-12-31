@@ -2,7 +2,8 @@
 
 exports[`HeaderNavLink > matches snapshot for active desktop state 1`] = `
 <a
-  class="rounded-xl border-2 border-base-100 hover:bg-indigo-700 hover:text-white transition-colors ease-in-out bg-indigo-700 text-white"
+  aria-current="page"
+  class="inline-flex items-center whitespace-nowrap rounded-full px-3 py-1.5 text-sm capitalize transition-colors duration-200 ease-in-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-base-100 bg-primary/10 text-primary font-semibold"
   href="/home"
   title="Home"
 >
@@ -12,7 +13,7 @@ exports[`HeaderNavLink > matches snapshot for active desktop state 1`] = `
 
 exports[`HeaderNavLink > matches snapshot for desktop type 1`] = `
 <a
-  class="rounded-xl border-2 border-base-100 hover:bg-indigo-700 hover:text-white transition-colors ease-in-out"
+  class="inline-flex items-center whitespace-nowrap rounded-full px-3 py-1.5 text-sm capitalize transition-colors duration-200 ease-in-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-base-100 font-medium text-base-content/75 hover:bg-primary/10 hover:text-primary"
   href="/home"
   title="Home"
 >
@@ -22,7 +23,7 @@ exports[`HeaderNavLink > matches snapshot for desktop type 1`] = `
 
 exports[`HeaderNavLink > matches snapshot for mobile type 1`] = `
 <a
-  class="block w-full border-2 rounded-xl border-indigo-700 text-center p-2"
+  class="block w-full rounded-xl border px-4 py-2.5 text-center font-medium capitalize transition-colors duration-200 ease-in-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-base-100 border-base-300 text-base-content hover:border-primary/40 hover:bg-primary/10 hover:text-primary"
   href="/home"
   title="Home"
 >
