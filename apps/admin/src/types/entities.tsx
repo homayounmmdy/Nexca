@@ -6,26 +6,12 @@ export type FullHoverAnimationType = {
   link?: string;
 };
 
-export type TitrType = {
-  title: string;
-  borderColor?: string;
-  item: "text-center" | "text-left" | "text-right" | string;
-  style?: string;
-  resetStyle?: boolean;
-};
-
 export type HeaderModeType = "desktop" | "mobile";
 
 export type CollapseType = {
   id: number;
   label: string;
   body: string;
-};
-
-export type FormData = {
-  name: string;
-  email: string;
-  message: string;
 };
 
 export type SinglePagepParamsType = {

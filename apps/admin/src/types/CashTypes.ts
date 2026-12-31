@@ -57,16 +57,6 @@ export type EmailCashType = {
    email: string;
 } & Omit<BaseType, 'body'>;
 
-export type TicketsCashType = {
-   title: string;
-   description: string;
-   priority: number;
-   progress: number;
-   status: string;
-   startTime: string;
-   endTime: string;
-} & BaseType;
-
 export type TextAdvCashType = {
    textadvid: number;
    advname: string;
@@ -81,13 +71,6 @@ export type ImgAdvCashType = {
    imgAlt?: string;
    link: string;
 } & BaseType;
-
-export type ContributeCashType = {
-   title: string;
-   description: string;
-   link: string;
-   date: string;
-} & Omit<BaseType, 'body'>;
 
 export type CommentsCashType = {
    postId: string;
