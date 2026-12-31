@@ -5,7 +5,7 @@ import Link from 'next/link';
 /**
  * Props for the PostItem component.
  */
-export interface PostItemType {
+interface PostItemType {
    /** Unique identifier for the post. */
    _id: string;
    /** Title of the post, displayed prominently. */
