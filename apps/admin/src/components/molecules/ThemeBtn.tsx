@@ -1,5 +1,5 @@
 "use client";
-import { DARKTHEME } from "@/config/Constants";
+import { NEXCATHEME } from "@/config/Constants";
 import RouteConfig from "@/config/RouteConfig";
 import { ThemesConfig } from "@/config/themes";
 import Link from "next/link";
@@ -13,7 +13,7 @@ type ThemeSetting = {
 };
 
 const ThemeBtn = () => {
-  const [theme, setTheme] = useState<string>(DARKTHEME);
+  const [theme, setTheme] = useState<string>(NEXCATHEME);
   const [activeThemes, setActiveThemes] =
     useState<ThemeSetting[]>(ThemesConfig);
 
@@ -65,7 +65,7 @@ const ThemeBtn = () => {
             href={RouteConfig.admin.settings.themes}
             title="Add more theme!"
           >
-            <div className="grow text-center text-sm font-bold hover:text-indigo-700 py-2">
+            <div className="grow text-center text-sm font-bold hover:text-primary py-2">
               Add more theme!
             </div>
           </Link>

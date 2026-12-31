@@ -27,7 +27,7 @@ const MenuChildren = (
   if (!children) return null;
 
   const DesktopChildren = (
-    <ul className="absolute top-12 right-0 hidden group-hover:flex bg-base-300 rounded-xl p-2.5 w-full gap-2.5 flex-wrap">
+    <ul className="absolute top-12 right-0 z-50 hidden w-full flex-wrap gap-1.5 rounded-2xl border border-base-300/70 bg-base-100/95 p-2.5 shadow-xl shadow-base-content/10 backdrop-blur-xl backdrop-saturate-150 group-hover:flex group-focus-within:flex">
       {loading ? (
         <>
           <div className="skeleton h-8 w-20"></div>
@@ -38,7 +38,11 @@ const MenuChildren = (
       ) : (
         children.map((nav) => (
           <li key={nav.name}>
-            <Link href={nav.href} title={nav.name}>
+            <Link
+              href={nav.href}
+              title={nav.name}
+              className="rounded-lg px-3 py-1.5 text-sm text-base-content/80 transition-colors hover:bg-primary/10 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+            >
               {nav.name}
             </Link>
           </li>
@@ -55,9 +59,13 @@ const MenuChildren = (
       {children.map((nav) => (
         <li
           key={nav.name}
-          className="rounded-xl border-2 border-indigo-700 p-2"
+          className="rounded-xl border border-base-300 text-sm transition-colors hover:border-primary/40 hover:bg-primary/10 hover:text-primary"
         >
-          <Link href={nav.href} title={nav.name}>
+          <Link
+            href={nav.href}
+            title={nav.name}
+            className="block rounded-xl p-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+          >
             {nav.name}
           </Link>
         </li>

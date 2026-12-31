@@ -8,12 +8,16 @@ const HamburgerIcon = ({ isOpen, toggleMenu }: Props) => {
    return (
       <div className="dropdown">
          <Button
-            color="btn-primary"
-            className="lg:hidden btn-outline mr-2.5"
+            color="btn-ghost"
+            type="button"
+            onClick={toggleMenu}
+            className="btn-square mr-2 text-base-content hover:bg-primary/10 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary lg:hidden"
             aria-label="close and open menu"
+            aria-expanded={isOpen}
+            aria-controls="mobile-menu"
          >
             <svg
-               onClick={toggleMenu}
+               aria-hidden="true"
                className="h-6 w-6 lg:hidden"
                xmlns="http://www.w3.org/2000/svg"
                fill="none"

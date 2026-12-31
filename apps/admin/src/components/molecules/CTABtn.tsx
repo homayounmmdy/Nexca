@@ -1,15 +1,12 @@
 import Link from "next/link";
-import { IoArrowUpCircleSharp } from "react-icons/io5";
-import { Button } from '@nexca/ui';
+import { IoArrowForward } from "react-icons/io5";
 
 /**
- * A visually enhanced call-to-action (CTA) button component that wraps a link with animated styling.
+ * The main call-to-action button of the site.
  *
- * This component renders a styled `<Button>` inside a Next.js `<Link>`, featuring:
- * - A rotating arrow icon on hover
- * - A dynamic background animation using pseudo-elements
- * - Responsive typography and spacing
- * - Accessible labeling via `aria-label` and `title`
+ * Renders a Next.js `<Link>` styled as a pill with the brand gradient
+ * (indigo #4F46E5 -> violet #8B5CF6), a soft indigo glow, a hover lift and an
+ * arrow that nudges forward on hover. Focus is shown with a primary ring.
  *
  * @param {Object} props - The component props.
  * @param {string} props.children - The visible text label of the CTA button.
@@ -20,7 +17,7 @@ import { Button } from '@nexca/ui';
  * <CTABtn href="/contact">Get in Touch</CTABtn>
  * ```
  *
- * @returns {React.JSX.Element} A styled, accessible CTA button wrapped in a Next.js link.
+ * @returns {React.JSX.Element} A styled, accessible CTA link.
  */
 
 const CTABtn = ({
@@ -31,18 +28,22 @@ const CTABtn = ({
   href: string;
 }): React.JSX.Element => {
   return (
-    <Link href={href} title={children} aria-label={`${children} link`}>
-      <Button
-        removeDefaultStyle
-        color="btn-null"
-        className="cursor-pointer p-3 group relative isolation-auto z-10 mx-auto flex items-center justify-center gap-2 overflow-hidden rounded-full border-2 border-indigo-500 px-3 py-1 text-lg shadow-xl backdrop-blur-md before:absolute before:-left-full before:-z-10 before:aspect-square before:w-full before:rounded-full before:bg-indigo-500 before:transition-all before:duration-700 hover:text-gray-50 hover:before:left-0 hover:before:w-full hover:before:scale-150 hover:before:duration-700 lg:font-semibold"
-      >
-        <IoArrowUpCircleSharp
-          size={40}
-          className="rotate-45 justify-end rounded-full p-1 duration-300 ease-linear group-hover:rotate-90 group-hover:border-none"
-        />{" "}
-        {children}
-      </Button>
+    <Link
+      href={href}
+      title={children}
+      aria-label={`${children} link`}
+      className="bg-brand-gradient group relative mx-auto inline-flex items-center justify-center gap-2 overflow-hidden rounded-full px-7 py-3.5 text-base font-semibold text-white shadow-lg shadow-primary/30 transition-all duration-300 ease-out hover:-translate-y-0.5 hover:shadow-xl hover:shadow-primary/40 hover:brightness-110 active:translate-y-0 active:brightness-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-base-100 sm:text-lg"
+    >
+      {/* Sheen sweeping across on hover */}
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-y-0 -left-1/2 w-1/2 -skew-x-12 bg-gradient-to-r from-transparent via-white/25 to-transparent transition-transform duration-700 ease-out group-hover:translate-x-[300%]"
+      />
+      <span className="relative">{children}</span>
+      <IoArrowForward
+        aria-hidden="true"
+        className="relative h-5 w-5 transition-transform duration-300 group-hover:translate-x-1"
+      />
     </Link>
   );
 };
