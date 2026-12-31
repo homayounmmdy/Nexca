@@ -1,4 +1,4 @@
-import { Button } from "../atoms";
+import { Button } from "@nexca/ui";
 
 interface Props {
   isRecording: boolean;
