@@ -31,7 +31,7 @@
     ".next/dev/types/**/*.ts",
     "**/*.mts",
     "../../packages/config/site-config.ts",
-    "../../packages/config/site.test.tsx"
-, "../../packages/ui/src/stories/Container.stories.tsx"  ],
-  "exclude": ["node_modules"]
+    "../../packages/ui/src/stories/Container.stories.tsx"
+  ],
+  "exclude": ["node_modules", "**/*.test.ts", "**/*.test.tsx", "**/test/**", "**/__test__/**"]
 }
