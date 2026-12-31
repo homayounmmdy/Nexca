@@ -50,6 +50,8 @@ export const AIHUB_MAIN_QUERY_KEY = 'aihub_main';
 export const DEV_MODE = 'dev';
 
 // Themes
+export const NEXCATHEME = 'nexca';
+export const NEXCADARKTHEME = 'nexca-dark';
 export const DARKTHEME = 'dark';
 export const LIGHTTHEME = 'light';
 export const CUPCAKETHEME = 'cupcake';

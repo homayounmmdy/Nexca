@@ -9,6 +9,8 @@ import {
    FORESTTHEME,
    LIGHTTHEME,
    LUXURYTHEME,
+   NEXCADARKTHEME,
+   NEXCATHEME,
    VALENTINETHEME,
 } from './Constants';
 
@@ -17,6 +19,8 @@ interface ThemesConfigType {
    activate: boolean;
 }
 export const ThemesConfig: ThemesConfigType[] = [
+   { name: NEXCATHEME, activate: true },
+   { name: NEXCADARKTHEME, activate: true },
    { name: LIGHTTHEME, activate: true },
    { name: DARKTHEME, activate: true },
    { name: CUPCAKETHEME, activate: false },
