@@ -5,8 +5,8 @@ describe('Themes Config', () => {
       expect(Array.isArray(ThemesConfig)).toBe(true);
    });
 
-   it('should contain 11 theme configuration objects', () => {
-      expect(ThemesConfig).toHaveLength(11);
+   it('should contain 13 theme configuration objects', () => {
+      expect(ThemesConfig).toHaveLength(13);
    });
 
    it('should not contain any extra properties', () => {
