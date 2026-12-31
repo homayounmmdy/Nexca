@@ -4,11 +4,30 @@ import { MapsCashType } from '@/types/CashTypes';
 import { useQuery } from '@tanstack/react-query';
 import axios from 'axios';
 
+/** Keeps the items of one country (and, when given, one province). */
+export const filterMapContent = (
+   items: MapsCashType[] | undefined,
+   countryID: string,
+   provinceID?: string | null
+) =>
+   (items ?? []).filter(
+      (item) =>
+         item.country === countryID &&
+         (provinceID == null || item.province === provinceID)
+   );
+
+/**
+ * Fetches all map content once (cached for 5 minutes) and returns the items of
+ * a country, narrowed to one province when `provinceID` is set.
+ *
+ * Ids are the strings content is stored with: legacy numeric ids for the
+ * countries that had hand-made maps, ISO / svg-world-maps codes otherwise
+ * (see `getContentIds` in data/mapCatalog.ts).
+ */
 const useGetMapContent = (
    queryKey: string,
-   lengthItem: number,
-   countryID: number,
-   provinceID: number
+   countryID: string,
+   provinceID?: string | null
 ) => {
    const {
       data: mainData,
@@ -22,19 +41,11 @@ const useGetMapContent = (
       retry: false, // Disable retries on failure
    });
 
-   const AllProvinceOFCountry = mainData?.data?.filter(
-      (item: MapsCashType) => item.country === countryID.toString()
-   );
-
-   const filteredData = AllProvinceOFCountry?.filter(
-      (element: MapsCashType) => element.province === provinceID.toString()
-   );
-
    if (error) {
       throw error;
    }
-   const data = filteredData?.slice(lengthItem);
 
+   const data = filterMapContent(mainData?.data, countryID, provinceID);
    return { data, loading };
 };
 
