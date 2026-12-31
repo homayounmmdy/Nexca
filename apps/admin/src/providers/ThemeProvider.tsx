@@ -1,5 +1,5 @@
 'use client';
-import { LIGHTTHEME } from '@/config/Constants';
+import { NEXCATHEME } from '@/config/Constants';
 import { useEffect } from 'react';
 
 export default function ThemeProvider({
@@ -8,7 +8,7 @@ export default function ThemeProvider({
    children: React.ReactNode;
 }) {
    useEffect(() => {
-      const savedTheme = localStorage.getItem('theme') || LIGHTTHEME;
+      const savedTheme = localStorage.getItem('theme') || NEXCATHEME;
       document.documentElement.setAttribute('data-theme', savedTheme);
    }, []);
 
