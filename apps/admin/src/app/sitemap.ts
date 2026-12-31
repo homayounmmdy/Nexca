@@ -1,4 +1,5 @@
 import SiteConfig from '@nexca/config';
+import { MAP_CATALOG, mapHref } from './(features)/maps/data/mapCatalog';
 
 /**
  * Generates a sitemap for the website.
@@ -25,5 +26,12 @@ export default function sitemap() {
       {
          url: `${SiteConfig.siteURL}/contacts`, // URL for the contact page
       },
+      {
+         url: `${SiteConfig.siteURL}/maps`, // URL for the world map
+      },
+      // One URL per country map (svg-world-maps)
+      ...MAP_CATALOG.map(({ code }) => ({
+         url: `${SiteConfig.siteURL}${mapHref(code)}`,
+      })),
    ];
 }
