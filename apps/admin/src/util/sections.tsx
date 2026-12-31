@@ -7,7 +7,7 @@ type Section = {
    activate: boolean;
 };
 
-export const getSectionsConfig = (): Section[] => {
+const getSectionsConfig = (): Section[] => {
    if (typeof window === 'undefined') {
       return SectionsConfig; // Server-side returns default config
    }
@@ -18,18 +18,6 @@ export const getSectionsConfig = (): Section[] => {
    } catch {
       return SectionsConfig; // Fallback if localStorage fails
    }
-};
-
-export const updateSectionConfig = (id: number, activate: boolean): void => {
-   if (typeof window === 'undefined') return;
-
-   const currentConfig = getSectionsConfig();
-   const updatedConfig = currentConfig.map((section) =>
-      section.id === id ? { ...section, activate } : section
-   );
-
-   localStorage.setItem(SECTIONS_CONFIG, JSON.stringify(updatedConfig));
-   window.dispatchEvent(new Event('sectionsConfigUpdated'));
 };
 
 export const isSectionActive = (id: number): boolean => {

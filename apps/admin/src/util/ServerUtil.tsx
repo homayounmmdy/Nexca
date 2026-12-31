@@ -1,4 +1,4 @@
-export const getById = async (baseURL: string, id: string | number) => {
+const getById = async (baseURL: string, id: string | number) => {
    const API_URL = process.env.API_URL;
 
    try {
