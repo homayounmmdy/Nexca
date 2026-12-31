@@ -5,8 +5,8 @@ import { Container } from '@nexca/ui';
 import { motion, useInView } from 'framer-motion';
 import { useRef } from 'react';
 import { useCountUp } from 'use-count-up';
-import SectionHeader from './SectionHeader';
-import { sectionBase, sectionSpacing } from './styles';
+import SectionHeader from '@/components/shared/SectionHeader';
+import { sectionBase, sectionSpacing } from '@/components/shared/sectionStyles';
 
 const StatItem = ({ label, count }: { label: string; count: number }) => {
    const ref = useRef(null);

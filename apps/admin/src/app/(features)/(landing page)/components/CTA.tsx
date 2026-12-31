@@ -1,7 +1,7 @@
 import { Container } from '@nexca/ui';
 import { CTABtn } from '@/components/molecules';
 import Image from 'next/image';
-import { sectionAlt, sectionSpacing } from './styles';
+import { sectionAlt, sectionSpacing } from '@/components/shared/sectionStyles';
 
 const avatarClass =
    'rounded-full border-4 border-base-100 object-cover shadow-md ring-2 ring-primary/40';

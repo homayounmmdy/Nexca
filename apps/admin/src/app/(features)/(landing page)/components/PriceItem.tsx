@@ -4,7 +4,7 @@ import React from 'react';
 import { IoCheckmarkCircleSharp, IoSparkles } from 'react-icons/io5';
 import { MdCancel } from 'react-icons/md';
 import { PriceDataType } from '../types';
-import { buttonOutline, buttonPrimary, cardBase, cardHover } from './styles';
+import { buttonOutline, buttonPrimary, cardBase, cardHover } from '@/components/shared/sectionStyles';
 
 const PriceItem = ({ item }: { item: PriceDataType }) => {
    const cardRef = React.useRef(null);

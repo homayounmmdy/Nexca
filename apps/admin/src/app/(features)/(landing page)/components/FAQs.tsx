@@ -4,8 +4,8 @@ import { CollapseType } from '@/types/entities';
 import { motion, Variants } from 'framer-motion';
 import React, { useState } from 'react';
 import Collapse from './Collapse';
-import SectionHeader from './SectionHeader';
-import { sectionAlt, sectionSpacing } from './styles';
+import SectionHeader from '@/components/shared/SectionHeader';
+import { sectionAlt, sectionSpacing } from '@/components/shared/sectionStyles';
 
 const FQAs: React.FC = () => {
    const [openId, setOpenId] = useState<number | null>(null);

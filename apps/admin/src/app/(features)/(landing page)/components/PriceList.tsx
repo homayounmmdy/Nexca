@@ -4,8 +4,8 @@ import React from 'react';
 import { PriceData } from '../data/PriceData';
 import PriceItem from './PriceItem';
 import { Container } from '@nexca/ui';
-import SectionHeader from './SectionHeader';
-import { sectionAlt, sectionSpacing } from './styles';
+import SectionHeader from '@/components/shared/SectionHeader';
+import { sectionAlt, sectionSpacing } from '@/components/shared/sectionStyles';
 
 const PriceList = () => {
    const containerVariants = {

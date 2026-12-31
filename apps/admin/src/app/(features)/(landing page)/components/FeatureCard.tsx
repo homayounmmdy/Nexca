@@ -1,7 +1,7 @@
 'use client';
 import { motion, Variants } from 'framer-motion';
 import { FeaturesType } from '../types';
-import { cardBase, cardHover } from './styles';
+import { cardBase, cardHover } from '@/components/shared/sectionStyles';
 
 const FeatureCard = ({ data }: { data: FeaturesType }) => {
    const item: Variants = {

@@ -5,8 +5,8 @@ import { motion, useReducedMotion } from 'framer-motion';
 import React from 'react';
 import { FeaturesData } from '../data/FeaturesData';
 import FeatureCard from './FeatureCard';
-import SectionHeader from './SectionHeader';
-import { sectionBase, sectionSpacing } from './styles';
+import SectionHeader from '@/components/shared/SectionHeader';
+import { sectionBase, sectionSpacing } from '@/components/shared/sectionStyles';
 
 const Features: React.FC = () => {
    const shouldReduceMotion = useReducedMotion(); // Respect user's motion preferences

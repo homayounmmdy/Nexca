@@ -4,8 +4,8 @@ import { motion } from 'framer-motion';
 import React from 'react';
 import { TechStackData } from '../data/TechStackData';
 import FeatureCard from './FeatureCard';
-import SectionHeader from './SectionHeader';
-import { sectionBase, sectionSpacing } from './styles';
+import SectionHeader from '@/components/shared/SectionHeader';
+import { sectionBase, sectionSpacing } from '@/components/shared/sectionStyles';
 
 const TechStacks: React.FC = () => {
    const container = {
