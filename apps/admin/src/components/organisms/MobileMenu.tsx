@@ -14,8 +14,12 @@ const MobileMenu = ({ nav }: { nav: HeaderMenuConfigType[] }) => {
   };
 
   return (
-    <nav className="fixed left-0 bg-base-200 top-[80px] z-50 mx-auto w-[90%] sm:w-[70%] md:w-[60%] h-full border-2 border-indigo-700 lg:hidden">
-      <ul className="my-3 h-screen overflow-y-auto flex flex-col items-center gap-4 bg-inherit p-2  lg:hidden">
+    <nav
+      id="mobile-menu"
+      aria-label="Mobile navigation"
+      className="fixed left-0 top-[80px] z-50 mx-auto h-[calc(100dvh-80px)] w-[90%] rounded-br-2xl border-r border-b border-base-300/70 bg-base-100/90 shadow-2xl shadow-base-content/10 backdrop-blur-xl backdrop-saturate-150 sm:w-[70%] md:w-[60%] lg:hidden"
+    >
+      <ul className="flex h-full flex-col items-center gap-3 overflow-y-auto px-2 pb-24 pt-5 lg:hidden">
         {nav?.map((item) => {
           return (
             <li
@@ -36,7 +40,7 @@ const MobileMenu = ({ nav }: { nav: HeaderMenuConfigType[] }) => {
         <ServicesMenu type="mobile" />
         <MapMenu type="mobile" />
         <li
-          className="flex items-center gap-3"
+          className="flex items-center gap-3 pt-2"
           key={`mobile_menu_item_starter`}
         >
           <GitHubBtn />
