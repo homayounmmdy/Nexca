@@ -8,9 +8,7 @@ export { default as Header } from './Header';
 export { default as Banner } from './Banner';
 
 // posts sections
-export { default as LatestLinearPost } from './postsSection/LatestLinearPost';
 export { default as MorePostsSec } from './postsSection/MorePosts';
-export { default as MostCommentedLinearPost } from './postsSection/MostCommentedLinearPost';
 export { default as PostsSec } from './postsSection/Posts';
 export { default as SingleCardSec } from './postsSection/SingleCard';
 export { default as SliderSec } from './postsSection/Slider';
