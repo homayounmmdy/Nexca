@@ -1,4 +1,4 @@
-import { SectionHeaderProps } from "../types";
+import type { SectionHeaderProps } from "../types";
 
 export const SectionHeader = ({
   icon: Icon,
