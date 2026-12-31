@@ -1,125 +1,40 @@
 'use client';
 import { Container } from '@nexca/ui';
-import { motion, useScroll, useTransform } from 'framer-motion';
-import React, { useRef } from 'react';
+import { motion } from 'framer-motion';
+import React from 'react';
 import { TechStackData } from '../data/TechStackData';
 import FeatureCard from './FeatureCard';
+import SectionHeader from './SectionHeader';
+import { sectionBase, sectionSpacing } from './styles';
 
 const TechStacks: React.FC = () => {
-   const containerRef = useRef<HTMLElement>(null);
-   const { scrollYProgress } = useScroll({
-      target: containerRef,
-      offset: ['start end', 'end start'],
-   });
-
-   const backgroundY = useTransform(scrollYProgress, [0, 1], ['0%', '50%']);
-   const opacity = useTransform(
-      scrollYProgress,
-      [0, 0.3, 0.7, 1],
-      [0, 1, 1, 0]
-   );
-
    const container = {
       hidden: { opacity: 0 },
       show: {
          opacity: 1,
          transition: {
-            staggerChildren: 0.15,
-            delayChildren: 0.2,
-         },
-      },
-   };
-
-   const item = {
-      hidden: {
-         opacity: 0,
-         y: 60,
-         scale: 0.8,
-         rotateX: -15,
-      },
-      show: {
-         opacity: 1,
-         y: 0,
-         scale: 1,
-         rotateX: 0,
-         transition: {
-            duration: 0.8,
-            ease: [0.04, 0.62, 0.23, 0.98],
-            type: 'spring',
-            damping: 25,
-            stiffness: 120,
+            staggerChildren: 0.12,
+            delayChildren: 0.15,
          },
       },
    };
 
    return (
-      <motion.section
-         ref={containerRef}
-         style={{ opacity }}
-         className="relative py-12 sm:py-16 lg:py-24 overflow-hidden"
+      <section
+         className={`relative overflow-hidden ${sectionBase} ${sectionSpacing}`}
       >
-         {/* Animated Background */}
-         <motion.div
-            style={{ y: backgroundY }}
-            className="absolute inset-0 bg-base-300 "
+         {/* Subtle dotted backdrop in the primary tint */}
+         <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 opacity-[0.35] [background-image:radial-gradient(color-mix(in_oklab,var(--color-primary)_22%,transparent)_1px,transparent_1px)] [background-size:22px_22px] [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_75%)]"
          />
-
-         {/* Floating Elements */}
-         <div className="absolute inset-0 overflow-hidden pointer-events-none">
-            {[...Array(6)].map((_, i) => (
-               <motion.div
-                  key={i}
-                  className="absolute w-2 h-2 bg-indigo-400 rounded-full opacity-20"
-                  animate={{
-                     x: [0, 100, 0],
-                     y: [0, -100, 0],
-                     scale: [1, 1.5, 1],
-                  }}
-                  transition={{
-                     duration: 8 + i * 2,
-                     repeat: Infinity,
-                     ease: 'easeInOut',
-                     delay: i * 0.5,
-                  }}
-                  style={{
-                     left: `${10 + i * 15}%`,
-                     top: `${20 + i * 10}%`,
-                  }}
-               />
-            ))}
-         </div>
 
          <Container className="relative">
             {/* Header Section */}
-            <motion.div
-               initial={{ opacity: 0, y: -40 }}
-               whileInView={{ opacity: 1, y: 0 }}
-               viewport={{ once: true, margin: '-100px' }}
-               transition={{ duration: 1, ease: [0.04, 0.62, 0.23, 0.98] }}
-               className="text-center mb-12 sm:mb-16 lg:mb-20"
-            >
-               <motion.h1
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.8, delay: 0.3 }}
-                  className="text-4xl sm:text-5xl lg:text-7xl font-bold bg-gradient-to-r from-indigo-600 via-purple-600 to-indigo-800 bg-clip-text text-transparent mb-6 leading-tight"
-               >
-                  Our Tech Arsenal
-               </motion.h1>
-
-               <motion.p
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.8, delay: 0.4 }}
-                  className="max-w-3xl mx-auto text-lg sm:text-xl  leading-relaxed"
-               >
-                  Discover the cutting-edge technologies powering our digital
-                  excellence. Each tool is carefully selected to deliver
-                  unparalleled performance and innovation.
-               </motion.p>
-            </motion.div>
+            <SectionHeader
+               title="Our Tech Arsenal"
+               subtitle="Discover the cutting-edge technologies powering our digital excellence. Each tool is carefully selected to deliver unparalleled performance and innovation."
+            />
 
             {/* Tech Stack Grid */}
             <motion.div
@@ -127,14 +42,14 @@ const TechStacks: React.FC = () => {
                initial="hidden"
                whileInView="show"
                viewport={{ once: true, margin: '-50px' }}
-               className="grid grid-cols-1 sm:grid-cols-3 gap-4 lg:gap-8"
+               className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8"
             >
                {TechStackData.map((data) => (
                   <FeatureCard key={data.title} data={data} />
                ))}
             </motion.div>
          </Container>
-      </motion.section>
+      </section>
    );
 };
 

@@ -1,9 +1,12 @@
 'use client';
 
 import useGetStats from '@/hooks/useGetStats';
+import { Container } from '@nexca/ui';
 import { motion, useInView } from 'framer-motion';
 import { useRef } from 'react';
 import { useCountUp } from 'use-count-up';
+import SectionHeader from './SectionHeader';
+import { sectionBase, sectionSpacing } from './styles';
 
 const StatItem = ({ label, count }: { label: string; count: number }) => {
    const ref = useRef(null);
@@ -20,12 +23,12 @@ const StatItem = ({ label, count }: { label: string; count: number }) => {
          initial={{ opacity: 0, y: 40 }}
          animate={isInView ? { opacity: 1, y: 0 } : {}}
          transition={{ duration: 0.6 }}
-         className="flex flex-col border-b border-gray-100 p-6 text-center sm:border-0"
+         className="flex flex-col border-b border-base-300 p-8 text-center last:border-b-0 sm:border-b-0 sm:border-r sm:last:border-r-0"
       >
-         <dt className="order-2 mt-2 text-lg font-medium leading-6 text-gray-500">
+         <dt className="order-2 mt-3 text-sm font-semibold uppercase tracking-widest text-base-content/60">
             {label}
          </dt>
-         <dd className="order-1 text-5xl font-extrabold leading-none text-indigo-600">
+         <dd className="order-1 text-5xl font-extrabold leading-none tracking-tight text-primary tabular-nums">
             {value}
          </dd>
       </motion.div>
@@ -36,45 +39,26 @@ const StatsSection = () => {
    const data = useGetStats();
 
    return (
-      <section className="pt-12 sm:pt-20">
-         <div className="mx-auto max-w-[--breakpoint-xl] px-4 sm:px-6 lg:px-8">
-            <motion.div
-               initial={{ opacity: 0, y: 30 }}
-               whileInView={{ opacity: 1, y: 0 }}
-               transition={{ duration: 0.6 }}
-               viewport={{ once: true }}
-               className="mx-auto max-w-4xl text-center"
-            >
-               <h2 className="text-3xl font-extrabold leading-9 sm:text-4xl sm:leading-10">
-                  See What we have
-               </h2>
-               <p className="mt-3 text-xl leading-7 text-gray-600 sm:mt-4">
-                  Here are list of the available posts, sections and services in
-                  our website
-               </p>
-            </motion.div>
-         </div>
+      <section className={`${sectionBase} ${sectionSpacing}`}>
+         <Container>
+            <SectionHeader
+               title="See What we have"
+               subtitle="Here are list of the available posts, sections and services in our website"
+            />
 
-         <div className="mt-10 pb-12 sm:pb-16">
-            <div className="relative">
-               <div className="absolute inset-0 h-1/2" />
-               <div className="relative mx-auto max-w-[--breakpoint-xl] px-4 sm:px-6 lg:px-8">
-                  <div className="mx-auto max-w-4xl">
-                     <dl className="rounded-lg shadow-lg sm:grid sm:grid-cols-3">
-                        <StatItem label="Posts" count={data.posts.length} />
-                        <StatItem
-                           label="Sections"
-                           count={data.sections.length}
-                        />
-                        <StatItem
-                           label="Services"
-                           count={data.services.length}
-                        />
-                     </dl>
-                  </div>
-               </div>
+            <div className="mx-auto max-w-4xl">
+               <dl className="relative overflow-hidden rounded-2xl border border-base-300 bg-base-100 shadow-sm shadow-base-content/5 sm:grid sm:grid-cols-3">
+                  {/* Accent (cyan) data highlight along the top edge */}
+                  <span
+                     aria-hidden="true"
+                     className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-primary via-accent to-primary"
+                  />
+                  <StatItem label="Posts" count={data.posts.length} />
+                  <StatItem label="Sections" count={data.sections.length} />
+                  <StatItem label="Services" count={data.services.length} />
+               </dl>
             </div>
-         </div>
+         </Container>
       </section>
    );
 };

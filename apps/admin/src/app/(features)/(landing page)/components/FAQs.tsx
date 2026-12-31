@@ -1,9 +1,11 @@
 'use client';
-import { Container, PremiumBadge } from '@/components/atoms';
+import { Container } from '@nexca/ui';
 import { CollapseType } from '@/types/entities';
 import { motion, Variants } from 'framer-motion';
 import React, { useState } from 'react';
 import Collapse from './Collapse';
+import SectionHeader from './SectionHeader';
+import { sectionAlt, sectionSpacing } from './styles';
 
 const FQAs: React.FC = () => {
    const [openId, setOpenId] = useState<number | null>(null);
@@ -16,43 +18,19 @@ const FQAs: React.FC = () => {
       visible: {
          opacity: 1,
          transition: {
-            staggerChildren: 0.1,
+            staggerChildren: 0.08,
             duration: 0.6,
          },
       },
    };
 
    const itemVariants: Variants = {
-      hidden: { opacity: 0, y: 30 },
+      hidden: { opacity: 0, y: 20 },
       visible: {
          opacity: 1,
          y: 0,
          transition: {
-            duration: 0.5,
-            ease: 'easeOut',
-         },
-      },
-   };
-
-   const headerVariants: Variants = {
-      hidden: { opacity: 0, y: -20 },
-      visible: {
-         opacity: 1,
-         y: 0,
-         transition: {
-            duration: 0.8,
-            ease: 'easeOut',
-         },
-      },
-   };
-
-   const backgroundVariants: Variants = {
-      hidden: { scale: 0.95, opacity: 0 },
-      visible: {
-         scale: 1,
-         opacity: 1,
-         transition: {
-            duration: 1,
+            duration: 0.45,
             ease: 'easeOut',
          },
       },
@@ -60,118 +38,51 @@ const FQAs: React.FC = () => {
 
    return (
       <section
-         className="overflow-hidden bg-gradient-to-br from-indigo-900 via-indigo-800 to-purple-900 text-white sm:py-16 py-4 relative"
+         className={`relative overflow-hidden ${sectionAlt} ${sectionSpacing}`}
          id="FAQs"
       >
-         {/* Animated background elements */}
-         <div className="absolute inset-0 overflow-hidden">
-            <motion.div
-               className="absolute -top-40 -right-40 w-80 h-80 bg-indigo-500/10 rounded-full blur-3xl"
-               animate={{
-                  x: [0, 50, 0],
-                  y: [0, -30, 0],
-                  scale: [1, 1.1, 1],
-               }}
-               transition={{
-                  duration: 8,
-                  repeat: Infinity,
-                  ease: 'easeInOut',
-               }}
-            />
-            <motion.div
-               className="absolute -bottom-40 -left-40 w-96 h-96 bg-purple-500/10 rounded-full blur-3xl"
-               animate={{
-                  x: [0, -30, 0],
-                  y: [0, 40, 0],
-                  scale: [1, 1.2, 1],
-               }}
-               transition={{
-                  duration: 10,
-                  repeat: Infinity,
-                  ease: 'easeInOut',
-               }}
-            />
-         </div>
+         {/* Soft brand glow */}
+         <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -right-40 -top-40 h-96 w-96 rounded-full bg-primary/10 blur-3xl"
+         />
+         <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -bottom-40 -left-40 h-96 w-96 rounded-full bg-secondary/10 blur-3xl"
+         />
 
-         <Container>
+         <Container className="relative">
+            <SectionHeader
+               eyebrow="Frequently asked questions"
+               title={
+                  <>
+                     Got questions?{' '}
+                     <span className="text-primary">We are here to help!</span>
+                  </>
+               }
+            />
+
             <motion.div
-               className="relative overflow-hidden rounded-3xl backdrop-blur-sm bg-white/5 border border-white/10 shadow-2xl"
-               variants={backgroundVariants}
+               className="mx-auto max-w-3xl"
+               variants={containerVariants}
                initial="hidden"
                whileInView="visible"
                viewport={{ once: true }}
             >
-               {/* Gradient border effect */}
-               <div className="absolute inset-0 rounded-3xl bg-linear-to-r from-indigo-500/20 via-purple-500/20 to-indigo-500/20 p-[1px]">
-                  <div className="h-full w-full rounded-3xl bg-linear-to-br from-indigo-900/80 via-indigo-800/80 to-purple-900/80 backdrop-blur-sm" />
-               </div>
-
-               <div className="relative z-10 p-3 md:px-8  sm:px-12 lg:px-16">
-                  <motion.div
-                     className="mb-3 md:mb-12 text-center"
-                     variants={headerVariants}
-                     initial="hidden"
-                     whileInView="visible"
-                     viewport={{ once: true }}
-                  >
-                     <div className="hidden md:block">
-                        <PremiumBadge>Frequently asked questions</PremiumBadge>
-                     </div>
-                     <motion.h2
-                        className="font-heading text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-bold bg-gradient-to-r from-white via-indigo-100 to-white bg-clip-text text-transparent leading-tight"
-                        initial={{ opacity: 0, y: 20 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ delay: 0.2, duration: 0.8 }}
-                     >
-                        Got questions?{' '}
-                        <motion.span
-                           className="bg-gradient-to-r from-indigo-400 to-purple-400 bg-clip-text text-transparent"
-                           animate={{
-                              backgroundPosition: ['0%', '100%', '0%'],
-                           }}
-                           transition={{
-                              duration: 3,
-                              repeat: Infinity,
-                              ease: 'easeInOut',
-                           }}
-                        >
-                           We are here to help!
-                        </motion.span>
-                     </motion.h2>
-
+               <div className="space-y-4">
+                  {questions.map((question, index) => (
                      <motion.div
-                        className="hidden md:block w-24 h-1 bg-gradient-to-r from-indigo-500 to-purple-500 mx-auto mt-6 rounded-full"
-                        initial={{ scaleX: 0 }}
-                        whileInView={{ scaleX: 1 }}
-                        viewport={{ once: true }}
-                        transition={{ delay: 0.5, duration: 0.8 }}
-                     />
-                  </motion.div>
-
-                  <motion.div
-                     className="max-w-4xl mx-auto"
-                     variants={containerVariants}
-                     initial="hidden"
-                     whileInView="visible"
-                     viewport={{ once: true }}
-                  >
-                     <div className="space-y-4">
-                        {questions.map((question, index) => (
-                           <motion.div
-                              key={question.id}
-                              variants={itemVariants}
-                              custom={index}
-                           >
-                              <Collapse
-                                 data={question}
-                                 isOpen={openId === question.id}
-                                 onToggle={() => handleToggle(question.id)}
-                              />
-                           </motion.div>
-                        ))}
-                     </div>
-                  </motion.div>
+                        key={question.id}
+                        variants={itemVariants}
+                        custom={index}
+                     >
+                        <Collapse
+                           data={question}
+                           isOpen={openId === question.id}
+                           onToggle={() => handleToggle(question.id)}
+                        />
+                     </motion.div>
+                  ))}
                </div>
             </motion.div>
          </Container>

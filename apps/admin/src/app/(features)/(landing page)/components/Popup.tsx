@@ -42,7 +42,7 @@ function Popup() {
       <>
          {/* Backdrop overlay */}
          <div
-            className={`fixed inset-0 bg-base-300 backdrop-blur-sm z-40 transition-opacity duration-300 ${
+            className={`fixed inset-0 z-40 bg-base-content/20 backdrop-blur-sm transition-opacity duration-300 ${
                isAnimating ? 'opacity-100' : 'opacity-0'
             }`}
             onClick={handleClose}
@@ -51,6 +51,8 @@ function Popup() {
          {/* Popup container */}
          <div className="fixed inset-0 z-50 pointer-events-none">
             <div
+               role="dialog"
+               aria-labelledby="nexca-docs-popup-title"
                className={`absolute bottom-6 left-6 pointer-events-auto transform transition-all duration-500 ease-out ${
                   isAnimating
                      ? 'translate-x-0 translate-y-0 opacity-100 scale-100'
@@ -60,34 +62,44 @@ function Popup() {
                {/* Main popup card */}
                <div className="relative max-w-sm w-80">
                   {/* Glow effect */}
-                  <div className="absolute inset-0 bg-gradient-to-r from-purple-500/30 to-blue-500/30 rounded-2xl blur-xl animate-pulse"></div>
+                  <div
+                     aria-hidden="true"
+                     className="absolute -inset-1 rounded-3xl bg-gradient-to-br from-primary/25 to-secondary/25 blur-xl"
+                  ></div>
 
-                  {/* Card background */}
-                  <div className="relative bg-slate-900/95 backdrop-blur-xl border border-white/10 rounded-2xl shadow-2xl overflow-hidden">
-                     {/* Animated gradient border */}
-                     <div className="absolute inset-0 bg-gradient-to-r from-purple-500/20 via-blue-500/20 to-indigo-500/20 rounded-2xl animate-gradient-x"></div>
-                     <div className="absolute inset-px bg-slate-900/95 rounded-2xl"></div>
+                  {/* Card background (glass) */}
+                  <div className="glass-surface relative overflow-hidden rounded-2xl border shadow-2xl shadow-primary/10">
+                     {/* Brand hairline */}
+                     <div
+                        aria-hidden="true"
+                        className="bg-brand-gradient absolute inset-x-0 top-0 h-1"
+                     ></div>
 
                      {/* Content */}
                      <div className="relative z-10 p-6">
                         {/* Header with close button */}
                         <div className="flex items-start justify-between mb-4">
                            <div className="flex items-center gap-3">
-                              <div className="relative">
-                                 {/* Icon background with animation */}
-                                 <div className="absolute inset-0 bg-gradient-to-r from-purple-500 to-blue-500 rounded-xl blur opacity-75 animate-pulse"></div>
-                                 <div className="relative bg-gradient-to-r from-purple-600 to-blue-600 p-3 rounded-xl">
-                                    <BiBookOpen className="w-6 h-6 text-white" />
-                                 </div>
+                              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10 text-primary ring-1 ring-primary/15">
+                                 <BiBookOpen
+                                    aria-hidden="true"
+                                    className="w-6 h-6"
+                                 />
                               </div>
                               <div>
                                  <div className="flex items-center gap-2 mb-1">
-                                    <IoSparkles className="w-4 h-4 text-yellow-400 animate-spin-slow" />
-                                    <span className="text-sm font-semibold text-purple-300 uppercase tracking-wide">
+                                    <IoSparkles
+                                       aria-hidden="true"
+                                       className="w-4 h-4 text-warning animate-spin-slow"
+                                    />
+                                    <span className="text-xs font-semibold text-primary uppercase tracking-widest">
                                        Level Up
                                     </span>
                                  </div>
-                                 <h3 className="text-lg font-bold text-white">
+                                 <h3
+                                    id="nexca-docs-popup-title"
+                                    className="text-lg font-bold text-base-content"
+                                 >
                                     Know about Nexca
                                  </h3>
                               </div>
@@ -95,15 +107,17 @@ function Popup() {
 
                            {/* Close button */}
                            <button
+                              type="button"
+                              aria-label="Close"
                               onClick={handleClose}
-                              className="group flex cursor-pointer items-center justify-center w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 transition-all duration-200 hover:scale-110"
+                              className="group flex cursor-pointer items-center justify-center w-8 h-8 rounded-lg text-base-content/60 transition-colors duration-200 hover:bg-primary/10 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                            >
-                              <IoMdClose className="w-4 h-4 text-gray-400 group-hover:text-white transition-colors" />
+                              <IoMdClose className="w-4 h-4" />
                            </button>
                         </div>
 
                         {/* Description */}
-                        <p className="text-gray-300 text-sm leading-relaxed mb-6">
+                        <p className="text-base-content/70 text-sm leading-relaxed mb-6">
                            Explore comprehensive documentation guides to master
                            Nexca is powerful features and unlock your full
                            potential.
@@ -111,27 +125,16 @@ function Popup() {
 
                         {/* CTA Button */}
                         <button
+                           type="button"
                            onClick={handleLinkClick}
-                           className="group relative w-full inline-flex items-center justify-center px-6 py-3 text-sm font-semibold text-white transition-all duration-300 ease-out transform hover:scale-105 active:scale-95"
+                           className="btn btn-primary group h-11 w-full rounded-xl text-sm font-semibold shadow-md shadow-primary/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-base-100"
                         >
-                           {/* Button background with animation */}
-                           <div className="absolute inset-0 bg-gradient-to-r from-purple-600 via-blue-600 to-indigo-600 rounded-xl opacity-100 group-hover:opacity-90 transition-opacity duration-300"></div>
-
-                           {/* Animated border */}
-                           <div className="absolute inset-0 rounded-xl bg-gradient-to-r from-purple-400 via-pink-400 to-blue-400 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-                           <div className="absolute inset-0.5 bg-gradient-to-r from-purple-600 via-blue-600 to-indigo-600 rounded-xl"></div>
-
-                           <span className="relative z-10 flex items-center gap-2 cursor-pointer">
+                           <span className="flex items-center gap-2">
                               Visit Nexca Docs
                               <BiArrowToTop className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                            </span>
                         </button>
                      </div>
-
-                     {/* Floating particles */}
-                     <div className="absolute top-4 right-4 w-2 h-2 bg-yellow-400/60 rounded-full animate-ping"></div>
-                     <div className="absolute top-8 right-12 w-1 h-1 bg-blue-400/60 rounded-full animate-ping animation-delay-1000"></div>
-                     <div className="absolute bottom-8 left-4 w-1.5 h-1.5 bg-purple-400/60 rounded-full animate-ping animation-delay-2000"></div>
                   </div>
                </div>
             </div>

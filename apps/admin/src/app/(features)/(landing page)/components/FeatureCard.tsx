@@ -1,23 +1,18 @@
 'use client';
 import { motion, Variants } from 'framer-motion';
 import { FeaturesType } from '../types';
+import { cardBase, cardHover } from './styles';
 
 const FeatureCard = ({ data }: { data: FeaturesType }) => {
    const item: Variants = {
       hidden: {
          opacity: 0,
-         y: 60,
-         scale: 0.8,
-         rotateX: -15,
+         y: 40,
       },
       show: {
          opacity: 1,
          y: 0,
-         scale: 1,
-         rotateX: 0,
          transition: {
-            duration: 0.8,
-            ease: [0.04, 0.62, 0.23, 0.98],
             type: 'spring',
             damping: 25,
             stiffness: 120,
@@ -25,84 +20,50 @@ const FeatureCard = ({ data }: { data: FeaturesType }) => {
       },
    };
    return (
-      <motion.div
-         variants={item}
-         className="group relative"
-         whileHover={{
-            scale: 1.05,
-            rotateY: 5,
-            z: 50,
-         }}
-         whileTap={{ scale: 0.95 }}
-         transition={{
-            type: 'spring',
-            damping: 20,
-            stiffness: 300,
-         }}
-      >
+      <motion.div variants={item} className="group relative h-full">
          {/* Card */}
-         <div className="relative h-80 sm:h-72 lg:h-80 rounded-2xl overflow-hidden bg-base-200 shadow-xl border border-gray-100 group-hover:shadow-2xl group-hover:shadow-indigo-500/20 transition-all duration-500">
-            {/* Gradient Background */}
+         <div
+            className={`relative flex h-full flex-col overflow-hidden p-6 lg:p-8 ${cardBase} ${cardHover}`}
+         >
+            {/* Item-specific gradient wash on hover */}
             <div
-               className={`absolute inset-0 bg-gradient-to-br ${data.gradient} opacity-0 group-hover:opacity-10 transition-opacity duration-500`}
+               aria-hidden="true"
+               className={`pointer-events-none absolute inset-0 bg-gradient-to-br ${data.gradient} opacity-0 transition-opacity duration-500 group-hover:opacity-[0.06]`}
             />
 
-            {/* Content */}
-            <div className="relative p-6 sm:p-3 lg:p-8 h-full flex flex-col">
-               {/* Icon */}
-               <motion.div
-                  initial={{ scale: 0, rotate: -180 }}
-                  whileInView={{ scale: 1, rotate: 0 }}
-                  viewport={{ once: true }}
-                  transition={{
-                     duration: 0.6,
-                     delay: data.delay,
-                     type: 'spring',
-                     damping: 15,
-                  }}
-                  className="mb-6"
-               >
-                  <div className="w-16 h-16 rounded-2xl bg-base-300 flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
-                     <data.Icon
-                        className={`w-8 h-8 ${data.iconColor} group-hover:text-indigo-600 transition-colors duration-300`}
-                     />
-                  </div>
-               </motion.div>
+            {/* Icon */}
+            <motion.div
+               initial={{ scale: 0.6, opacity: 0 }}
+               whileInView={{ scale: 1, opacity: 1 }}
+               viewport={{ once: true }}
+               transition={{
+                  duration: 0.5,
+                  delay: data.delay,
+                  type: 'spring',
+                  damping: 15,
+               }}
+               className="relative mb-6"
+            >
+               <div className="flex h-14 w-14 items-center justify-center rounded-xl bg-primary/10 text-primary ring-1 ring-primary/15 transition-colors duration-300 group-hover:bg-primary group-hover:text-primary-content">
+                  <data.Icon aria-hidden="true" className="h-7 w-7" />
+               </div>
+            </motion.div>
 
-               {/* Title */}
-               <motion.h3
-                  initial={{ opacity: 0, x: -20 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.6, delay: data.delay + 0.1 }}
-                  className="text-xl sm:text-2xl font-bold  mb-4 group-hover:text-indigo-700 transition-colors duration-300"
-               >
-                  {data.title}
-               </motion.h3>
+            {/* Title */}
+            <h3 className="relative mb-3 text-xl font-semibold text-base-content transition-colors duration-300 group-hover:text-primary">
+               {data.title}
+            </h3>
 
-               {/* Description */}
-               <motion.p
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.6, delay: data.delay + 0.2 }}
-                  className=" leading-relaxed flex-grow text-sm sm:text-base line-clamp-3"
-               >
-                  {data.description}
-               </motion.p>
+            {/* Description */}
+            <p className="relative line-clamp-4 flex-grow text-base leading-relaxed text-base-content/70">
+               {data.description}
+            </p>
 
-               {/* Hover Effect Indicator */}
-               <motion.div
-                  initial={{ width: 0 }}
-                  whileInView={{ width: '30%' }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.8, delay: data.delay + 0.3 }}
-                  className="h-1 bg-gradient-to-r from-indigo-500 to-purple-500 rounded-full mt-4 group-hover:w-full transition-all duration-500"
-               />
-            </div>
-
-            {/* Animated Border */}
-            <div className="absolute inset-0 rounded-2xl border-2 border-transparent group-hover:border-indigo-200 transition-colors duration-500" />
+            {/* Accent bar */}
+            <div
+               aria-hidden="true"
+               className="relative mt-6 h-1 w-10 rounded-full bg-primary/30 transition-all duration-500 group-hover:w-20 group-hover:bg-primary"
+            />
          </div>
       </motion.div>
    );

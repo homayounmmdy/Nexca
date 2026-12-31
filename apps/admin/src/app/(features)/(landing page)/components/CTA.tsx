@@ -1,6 +1,10 @@
 import { Container } from '@nexca/ui';
 import { CTABtn } from '@/components/molecules';
 import Image from 'next/image';
+import { sectionAlt, sectionSpacing } from './styles';
+
+const avatarClass =
+   'rounded-full border-4 border-base-100 object-cover shadow-md ring-2 ring-primary/40';
 
 const RouteConfig = {
    admin: {
@@ -19,112 +23,120 @@ const users = [
 
 function CTA() {
    return (
-      <section className="relative w-full flex items-center justify-center overflow-hidden mt-9">
-         {/* Animated background with glassmorphism */}
-
-         {/* Main content */}
+      <section
+         className={`relative w-full overflow-hidden ${sectionAlt} ${sectionSpacing}`}
+      >
          <Container className="relative z-10">
-            <div className="text-center space-y-4">
-               <div className="inline-flex items-end justify-center w-full text-center mx-auto">
-                  <Image
-                     src="https://avatar.iran.liara.run/public/9"
-                     width={48}
-                     height={48}
-                     alt=""
-                     className="absolute transform translate-x-24 ml-6 rounded-full w-12 h-12 md:w-16 md:h-16 border-4 border-indigo-600"
-                  />
-                  <Image
-                     src="https://avatar.iran.liara.run/public/64"
-                     width={48}
-                     height={48}
-                     alt=""
-                     className="absolute transform -translate-x-24 -ml-6 rounded-full w-12 h-12 md:w-16 md:h-16 border-4 border-indigo-600"
-                  />
-                  <Image
-                     src="https://avatar.iran.liara.run/public/13"
-                     width={48}
-                     height={48}
-                     alt=""
-                     className="absolute transform -translate-x-16 rounded-full w-16 h-16 md:w-20 md:h-20 border-4 border-indigo-600"
-                  />
-                  <Image
-                     src="https://avatar.iran.liara.run/public/60"
-                     width={48}
-                     height={48}
-                     alt=""
-                     className="absolute transform translate-x-16 rounded-full w-16 h-16 md:w-20 md:h-20 border-4 border-indigo-600"
-                  />
-                  <Image
-                     src="https://avatar.iran.liara.run/public/15"
-                     width={48}
-                     height={48}
-                     alt=""
-                     className="rounded-full w-20 h-20 md:w-24 md:h-24 border-4 border-indigo-600 relative"
-                  />
-               </div>
-               {/* Main heading with text animations */}
-               <div className="animate-fade-in-up animation-delay-400">
-                  <h1 className="text-5xl sm:text-6xl lg:text-7xl xl:text-8xl font-black tracking-tight">
-                     <span className="block bg-gradient-to-r from-base-100 via-purple-500 to-blue-500 bg-clip-text text-transparent animate-gradient-x">
-                        Discover your
-                     </span>
-                     <span className="block relative mt-2">
-                        <span className="bg-gradient-to-r from-purple-400 via-pink-400 to-blue-400 bg-clip-text text-transparent animate-gradient-x">
-                           potential
-                        </span>
-                        <span className="relative inline-block ml-4">
-                           {/* Animated underline */}
-                           <svg
-                              className="absolute bottom-2 left-0 w-full h-4 text-purple-400 animate-draw-line"
-                              viewBox="0 0 410 18"
-                              xmlns="http://www.w3.org/2000/svg"
-                           >
-                              <path
-                                 d="M6 6.4c16.8 16.8 380.8-11.2 397.6 5.602"
-                                 stroke="currentColor"
-                                 strokeWidth="3"
-                                 fill="none"
-                                 strokeLinecap="round"
-                                 className="animate-dash"
-                              />
-                           </svg>
-                           <span className="relative bg-gradient-to-r from-purple-400 to-blue-400 bg-clip-text text-transparent">
-                              with us
+            <div className="relative isolate overflow-hidden rounded-3xl border border-base-300 bg-base-100 px-6 py-14 shadow-xl shadow-primary/5 sm:px-12 lg:py-20">
+               {/* Soft brand glow inside the panel */}
+               <div
+                  aria-hidden="true"
+                  className="bg-hero-glow pointer-events-none absolute inset-0 -z-10"
+               />
+               <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -bottom-32 left-1/2 -z-10 h-64 w-[36rem] -translate-x-1/2 rounded-full bg-primary/10 blur-3xl"
+               />
+
+               <div className="relative space-y-6 text-center">
+                  <div className="relative mx-auto inline-flex w-full items-end justify-center text-center">
+                     <Image
+                        src="https://avatar.iran.liara.run/public/9"
+                        width={48}
+                        height={48}
+                        alt=""
+                        className={`absolute ml-6 h-12 w-12 translate-x-24 transform md:h-16 md:w-16 ${avatarClass}`}
+                     />
+                     <Image
+                        src="https://avatar.iran.liara.run/public/64"
+                        width={48}
+                        height={48}
+                        alt=""
+                        className={`absolute -ml-6 h-12 w-12 -translate-x-24 transform md:h-16 md:w-16 ${avatarClass}`}
+                     />
+                     <Image
+                        src="https://avatar.iran.liara.run/public/13"
+                        width={48}
+                        height={48}
+                        alt=""
+                        className={`absolute h-16 w-16 -translate-x-16 transform md:h-20 md:w-20 ${avatarClass}`}
+                     />
+                     <Image
+                        src="https://avatar.iran.liara.run/public/60"
+                        width={48}
+                        height={48}
+                        alt=""
+                        className={`absolute h-16 w-16 translate-x-16 transform md:h-20 md:w-20 ${avatarClass}`}
+                     />
+                     <Image
+                        src="https://avatar.iran.liara.run/public/15"
+                        width={48}
+                        height={48}
+                        alt=""
+                        className={`relative h-20 w-20 md:h-24 md:w-24 ${avatarClass}`}
+                     />
+                  </div>
+                  {/* Main heading with text animations */}
+                  <div className="animate-fade-in-up animation-delay-400">
+                     <h2 className="text-4xl font-extrabold tracking-tight text-base-content sm:text-5xl lg:text-6xl">
+                        <span className="block">Discover your</span>
+                        <span className="relative mt-2 block">
+                           <span className="text-brand-gradient">potential</span>
+                           <span className="relative ml-3 inline-block">
+                              {/* Animated underline */}
+                              <svg
+                                 aria-hidden="true"
+                                 className="animate-draw-line absolute -bottom-1 left-0 h-4 w-full text-secondary/70"
+                                 viewBox="0 0 410 18"
+                                 xmlns="http://www.w3.org/2000/svg"
+                              >
+                                 <path
+                                    d="M6 6.4c16.8 16.8 380.8-11.2 397.6 5.602"
+                                    stroke="currentColor"
+                                    strokeWidth="3"
+                                    fill="none"
+                                    strokeLinecap="round"
+                                    className="animate-dash"
+                                 />
+                              </svg>
+                              <span className="relative text-primary">
+                                 with us
+                              </span>
                            </span>
                         </span>
-                     </span>
-                  </h1>
-               </div>
+                     </h2>
+                  </div>
 
-               {/* Description with typewriter effect */}
-               <div className="animate-fade-in-up animation-delay-600">
-                  <p className="max-w-4xl mx-auto text-xl sm:text-2xl  leading-relaxed">
-                     <span className="inline-block animate-typewriter">
-                        Sign up now and experience the difference in just one
-                        week
-                     </span>
-                  </p>
-               </div>
+                  {/* Description with typewriter effect */}
+                  <div className="animate-fade-in-up animation-delay-600">
+                     <p className="mx-auto max-w-2xl text-lg leading-relaxed text-base-content/70 sm:text-xl">
+                        <span className="animate-typewriter inline-block">
+                           Sign up now and experience the difference in just
+                           one week
+                        </span>
+                     </p>
+                  </div>
 
-               {/* CTA Button with enhanced animations */}
-               <div className=" animate-fade-in-up animation-delay-800">
-                  <CTABtn href={RouteConfig.admin.base}>Admin Demo</CTABtn>
-               </div>
+                  {/* CTA Button with enhanced animations */}
+                  <div className="animate-fade-in-up animation-delay-800 pt-2">
+                     <CTABtn href={RouteConfig.admin.base}>Admin Demo</CTABtn>
+                  </div>
 
-               {/* Trust indicators */}
-               <div className="hidden lg:block pt-6 animate-fade-in-up animation-delay-1000">
-                  <div className="flex flex-col sm:flex-row items-center justify-center gap-8  text-sm">
-                     <div className="flex items-center gap-2">
-                        <div className="w-2 h-2 bg-green-400 rounded-full animate-pulse"></div>
-                        <span>Trusted by 10,000+ users</span>
-                     </div>
-                     <div className="flex items-center gap-2">
-                        <div className="w-2 h-2 bg-blue-400 rounded-full animate-pulse animation-delay-300"></div>
-                        <span>Free trial</span>
-                     </div>
-                     <div className="flex items-center gap-2">
-                        <div className="w-2 h-2 bg-purple-400 rounded-full animate-pulse animation-delay-600"></div>
-                        <span>No credit card required</span>
+                  {/* Trust indicators */}
+                  <div className="animate-fade-in-up animation-delay-1000 hidden pt-4 lg:block">
+                     <div className="flex flex-col items-center justify-center gap-8 text-sm font-medium text-base-content/70 sm:flex-row">
+                        <div className="flex items-center gap-2">
+                           <div className="h-2 w-2 animate-pulse rounded-full bg-success"></div>
+                           <span>Trusted by 10,000+ users</span>
+                        </div>
+                        <div className="flex items-center gap-2">
+                           <div className="animation-delay-300 h-2 w-2 animate-pulse rounded-full bg-info"></div>
+                           <span>Free trial</span>
+                        </div>
+                        <div className="flex items-center gap-2">
+                           <div className="animation-delay-600 h-2 w-2 animate-pulse rounded-full bg-secondary"></div>
+                           <span>No credit card required</span>
+                        </div>
                      </div>
                   </div>
                </div>
