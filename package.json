@@ -8,7 +8,6 @@
   "description": "Experience the power of an open-source CMS built with Next.js. Effortlessly manage content, streamline workflows, and connect with your audience—perfect for agencies, bloggers, and creators.",
   "scripts": {
     "dev:admin": "npm run dev --workspace=apps/admin",
-    "dev:info": "npm run dev --workspace=apps/info",
     "dev:marketing": "npm run dev --workspace=apps/marketing",
     "build": "npm run build --workspaces --if-present",
     "lint": "turbo run lint",
