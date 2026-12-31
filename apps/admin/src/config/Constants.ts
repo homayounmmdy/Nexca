@@ -1,7 +1,6 @@
 // local storages keys
 export const AUTH_KEY = 'authenticated';
 export const MASTER_KEY = 'masterEditor';
-export const TOTAL_VIEW = 'total_view';
 export const SECTIONS_CONFIG = 'sectionsConfig';
 
 // query keys
@@ -15,10 +14,8 @@ export const SECTIONS_QUERY_KEY = 'sections';
 export const CONTACTS_QUERY_KEY = 'contacts';
 export const EMAIL_QUERY_KEY = 'emails';
 export const LATEST_POSTS_KEY = 'latest_posts';
-export const TICKETS_QUERY_KEY = 'tickets';
 export const SERVICES_IMG_KEY = 'services_img';
 export const TIMELINE_KEY = 'timeLine';
-export const CONTRIBUTION_KEY = 'contribution';
 export const COMMENTS_KEY = 'comments';
 
 //sections query key
@@ -58,7 +55,6 @@ export const CUPCAKETHEME = 'cupcake';
 export const BUMBLEBEETHEME = 'bumblebee';
 export const EMERALADTHEME = 'emerald';
 export const CORPORATETHEME = 'corporate';
-export const SYTHWAVETHEME = 'synthwave';
 export const VALENTINETHEME = 'valentine';
 export const FORESTTHEME = 'forest';
 export const LUXURYTHEME = 'luxury';
