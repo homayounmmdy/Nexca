@@ -1,4 +1,4 @@
-export const slugify = (title: string) =>
+const slugify = (title: string) =>
    title
       .toLowerCase()
       .replace(/\s+/g, '-')
