@@ -13,7 +13,7 @@
  *   "Qeqertalik" (3) has no region of its own on the new map, and the
  *   national park (GLUO) has no legacy id.
  */
-export interface LegacyCountry {
+interface LegacyCountry {
    /** Legacy country id (`country` field of map content). */
    countryId: string;
    /** svg-world-maps region code -> legacy province id. */
