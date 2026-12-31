@@ -28,7 +28,6 @@ export default function RootLayout({
                <main id="main" className="mt-[80px]">
                   {children}
                </main>
-               {/* <PWAInstallPopup /> */}
                <Footer />
             </body>
          </html>
