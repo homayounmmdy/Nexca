@@ -11,8 +11,13 @@ vi.mock('next/navigation', () => ({
 
 // Mock next/link
 vi.mock('next/link', () => ({
-   default: ({ children, href, title, className }: any) => (
-      <a href={href} title={title} className={className}>
+   default: ({ children, href, title, className, ...rest }: any) => (
+      <a
+         href={href}
+         title={title}
+         className={className}
+         aria-current={rest['aria-current']}
+      >
          {children}
       </a>
    ),
@@ -43,11 +48,11 @@ describe('HeaderNavLink', () => {
 
       const link = screen.getByRole('link');
       expect(link).toHaveClass(
-         'rounded-xl',
-         'border-2',
-         'border-base-100',
-         'hover:bg-indigo-700',
-         'hover:text-white',
+         'rounded-full',
+         'text-base-content/75',
+         'hover:bg-primary/10',
+         'hover:text-primary',
+         'focus-visible:ring-primary',
          'transition-colors',
          'ease-in-out'
       );
@@ -60,11 +65,11 @@ describe('HeaderNavLink', () => {
       expect(link).toHaveClass(
          'block',
          'w-full',
-         'border-2',
+         'border',
          'rounded-xl',
-         'border-indigo-700',
+         'border-base-300',
          'text-center',
-         'p-2'
+         'focus-visible:ring-primary'
       );
    });
 
@@ -75,7 +80,8 @@ describe('HeaderNavLink', () => {
          render(<HeaderNavLink {...defaultProps} />);
 
          const link = screen.getByRole('link');
-         expect(link).toHaveClass('bg-indigo-700', 'text-white');
+         expect(link).toHaveClass('bg-primary/10', 'text-primary');
+         expect(link).toHaveAttribute('aria-current', 'page');
       });
 
       it('does not apply active desktop classes when pathname does not match href', () => {
@@ -84,7 +90,9 @@ describe('HeaderNavLink', () => {
          render(<HeaderNavLink {...defaultProps} />);
 
          const link = screen.getByRole('link');
-         expect(link).not.toHaveClass('bg-indigo-700', 'text-white');
+         expect(link).not.toHaveClass('bg-primary/10');
+         expect(link).not.toHaveClass('text-primary');
+         expect(link).not.toHaveAttribute('aria-current');
       });
 
       it('applies active mobile classes when pathname matches href', () => {
@@ -93,7 +101,7 @@ describe('HeaderNavLink', () => {
          render(<HeaderNavLink {...defaultProps} type="mobile" />);
 
          const link = screen.getByRole('link');
-         expect(link).toHaveClass('bg-indigo-700', 'text-white');
+         expect(link).toHaveClass('bg-primary', 'text-primary-content');
       });
 
       it('does not apply active mobile classes when pathname does not match href', () => {
@@ -102,7 +110,8 @@ describe('HeaderNavLink', () => {
          render(<HeaderNavLink {...defaultProps} type="mobile" />);
 
          const link = screen.getByRole('link');
-         expect(link).not.toHaveClass('bg-indigo-700', 'text-white');
+         expect(link).not.toHaveClass('bg-primary');
+         expect(link).not.toHaveClass('text-primary-content');
       });
    });
 
@@ -114,15 +123,13 @@ describe('HeaderNavLink', () => {
 
          const link = screen.getByRole('link');
          const expectedClasses = [
-            'rounded-xl',
-            'border-2',
-            'border-base-100',
-            'hover:bg-indigo-700',
-            'hover:text-white',
+            'rounded-full',
+            'focus-visible:ring-primary',
             'transition-colors',
             'ease-in-out',
-            'bg-indigo-700',
-            'text-white',
+            'bg-primary/10',
+            'text-primary',
+            'font-semibold',
          ];
 
          expectedClasses.forEach((className) => {
@@ -139,13 +146,12 @@ describe('HeaderNavLink', () => {
          const expectedClasses = [
             'block',
             'w-full',
-            'border-2',
+            'border',
             'rounded-xl',
-            'border-indigo-700',
+            'border-primary',
             'text-center',
-            'p-2',
-            'bg-indigo-700',
-            'text-white',
+            'bg-primary',
+            'text-primary-content',
          ];
 
          expectedClasses.forEach((className) => {
