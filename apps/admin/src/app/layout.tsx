@@ -20,7 +20,7 @@ export default function RootLayout({
 }>) {
    return (
       <MainProvider>
-         <html lang="en" data-theme="light">
+         <html lang="en" data-theme="nexca">
             <body className={libre_Franklin.className}>
                <SkipToMain />
                <PWAInstallThankYou />
