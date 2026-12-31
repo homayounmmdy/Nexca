@@ -33,19 +33,34 @@ const HeaderNavLink = ({
    type = 'desktop',
 }: Props): JSX.Element => {
    const pathname = usePathname();
-   const DesktopClasses = classNames({
-      'rounded-xl border-2 border-base-100 hover:bg-indigo-700 hover:text-white transition-colors ease-in-out': true,
-      'bg-indigo-700 text-white': pathname == href,
-   });
+   const isActive = pathname === href;
+   const focusRing =
+      'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-base-100';
 
-   const MobileClasses = classNames({
-      'block w-full border-2 rounded-xl border-indigo-700 text-center p-2': true,
-      'bg-indigo-700 text-white': pathname === href,
-   });
+   const DesktopClasses = classNames(
+      'inline-flex items-center whitespace-nowrap rounded-full px-3 py-1.5 text-sm capitalize transition-colors duration-200 ease-in-out',
+      focusRing,
+      {
+         'font-medium text-base-content/75 hover:bg-primary/10 hover:text-primary':
+            !isActive,
+         'bg-primary/10 text-primary font-semibold': isActive,
+      }
+   );
+
+   const MobileClasses = classNames(
+      'block w-full rounded-xl border px-4 py-2.5 text-center font-medium capitalize transition-colors duration-200 ease-in-out',
+      focusRing,
+      {
+         'border-base-300 text-base-content hover:border-primary/40 hover:bg-primary/10 hover:text-primary':
+            !isActive,
+         'border-primary bg-primary text-primary-content': isActive,
+      }
+   );
    return (
       <Link
          href={href}
          title={name}
+         aria-current={isActive ? 'page' : undefined}
          className={type === 'desktop' ? DesktopClasses : MobileClasses}
       >
          {name}
