@@ -20,6 +20,7 @@ const AdminSectionPage: React.FC = () => {
     // Load configuration from localStorage if it exists
     const storedConfig = localStorage.getItem(SECTIONS_CONFIG);
     if (storedConfig) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- localStorage is browser-only; read it after mount to avoid a hydration mismatch
       setSection(JSON.parse(storedConfig));
     }
   }, []);
@@ -36,7 +37,7 @@ const AdminSectionPage: React.FC = () => {
     return <Spinner />;
   }
 
-  let MasterEditor = checkMaster();
+  const MasterEditor = checkMaster();
   const path = "sections";
   const sortedData = data ? [...data].sort((a, b) => a.secid - b.secid) : [];
   return (
