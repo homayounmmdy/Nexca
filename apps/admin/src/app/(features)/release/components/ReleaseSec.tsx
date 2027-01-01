@@ -12,7 +12,7 @@ interface Props {
 }
 
 function ReleaseSec({ item, index }: Props) {
-   let masterEditor = checkMaster();
+   const masterEditor = checkMaster();
    return (
       <li>
          <div className="timeline-middle">
