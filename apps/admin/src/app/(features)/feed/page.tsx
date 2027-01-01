@@ -41,12 +41,11 @@ const Feed: React.FC = () => {
       isFetchingNextPage, // If the next page is being fetched
       error,
       isLoading,
-      // @ts-ignore
-   } = useInfiniteQuery<PaginatedPosts>({
+   } = useInfiniteQuery({
       queryKey: ['posts'],
-      // @ts-ignore
-      queryFn: fetchPosts,
-      getNextPageParam: (lastPage) => {
+      queryFn: ({ pageParam }) => fetchPosts({ pageParam }),
+      initialPageParam: 1,
+      getNextPageParam: (lastPage: PaginatedPosts) => {
          // Determine the next page
          const nextPage = lastPage.meta.page + 1; // Calculate the next page number
          return nextPage <= lastPage.meta.totalPages ? nextPage : undefined; // Return nextPage if it exists, otherwise undefined
@@ -101,7 +100,6 @@ const Feed: React.FC = () => {
 
    return (
       <Container className="mt-30 mb-5">
-         {/*@ts-ignore*/}
          {data?.pages[0]?.data?.length === 0 ? (
             <div className="flex flex-col items-center justify-center">
                <p className="text-lg font-medium ">No posts available!</p>
@@ -110,7 +108,6 @@ const Feed: React.FC = () => {
             <div className="grid grid-cols-1 gap-4 md:gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
                {data?.pages.map((page, i) => (
                   <React.Fragment key={i}>
-                     {/*@ts-ignore*/}
                      {page.data?.map((post: PostsCashType) => (
                         <PostItem key={post._id} post={post} />
                      ))}
