@@ -13,7 +13,7 @@ vi.mock('next/navigation', () => ({
 describe('button for home and setting', () => {
    beforeEach(() => {
       // Reset the mock implementation before each test
-      (usePathname as any).mockReturnValue('/admin');
+      vi.mocked(usePathname).mockReturnValue('/admin');
    });
 
    afterEach(() => {
@@ -37,7 +37,7 @@ describe('button for home and setting', () => {
    });
 
    it('should render the  home link when user is in setting page', () => {
-      (usePathname as any).mockReturnValue('/admin/settings');
+      vi.mocked(usePathname).mockReturnValue('/admin/settings');
       render(<GoToAdminOrSettings />);
       const BtnLink = screen.getByRole('link');
 
@@ -47,7 +47,7 @@ describe('button for home and setting', () => {
    });
 
    it('should render the home icon when user is in setting page', () => {
-      (usePathname as any).mockReturnValue('/admin/settings');
+      vi.mocked(usePathname).mockReturnValue('/admin/settings');
       render(<GoToAdminOrSettings />);
 
       expect(screen.getByTestId('homeIcon')).toBeInTheDocument();
