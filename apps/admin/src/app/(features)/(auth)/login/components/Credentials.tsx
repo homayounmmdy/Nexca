@@ -2,17 +2,20 @@ import { Button } from '@nexca/ui';
 import toast from 'react-hot-toast';
 
 interface Props {
+   credentials: { username: string; password: string };
    showCredentials: boolean;
    setUsername: React.Dispatch<React.SetStateAction<string>>;
    setPassword: React.Dispatch<React.SetStateAction<string>>;
 }
-const Credentials = ({ setUsername, setPassword, showCredentials }: Props) => {
+const Credentials = ({
+   credentials,
+   setUsername,
+   setPassword,
+   showCredentials,
+}: Props) => {
    const handleDemoLogin = () => {
-      const USERNAME = process.env.NEXT_PUBLIC_USERNAME || 'admin';
-      const PASSWORD = process.env.NEXT_PUBLIC_PASSWORD || 'a123b456@@';
-
-      setUsername(USERNAME);
-      setPassword(PASSWORD);
+      setUsername(credentials.username);
+      setPassword(credentials.password);
 
       toast.success('Demo credentials loaded!', {
          duration: 2000,
@@ -34,10 +37,12 @@ const Credentials = ({ setUsername, setPassword, showCredentials }: Props) => {
             </h3>
             <div className="space-y-1 text-sm text-white/80">
                <p>
-                  <span className="font-medium">Username:</span> admin
+                  <span className="font-medium">Username:</span>{' '}
+                  {credentials.username}
                </p>
                <p>
-                  <span className="font-medium">Password:</span> a123b456@@
+                  <span className="font-medium">Password:</span>{' '}
+                  {credentials.password}
                </p>
             </div>
             <Button
