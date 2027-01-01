@@ -20,7 +20,7 @@ const PWAInstallThankYou = () => {
       const checkIfStandalone = () => {
          const isStandalone =
             window.matchMedia('(display-mode: standalone)').matches ||
-            (window.navigator as any).standalone === true;
+            (window.navigator as Navigator & { standalone?: boolean }).standalone === true;
 
          // If already running as installed PWA, show thank you
          if (isStandalone) {
