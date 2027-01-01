@@ -2,10 +2,11 @@
 import { Container } from '@/components/atoms';
 import { postLinkGenerator } from '@/util/ServerUtil';
 import Link from 'next/link';
+import { PostsCashType } from '@/types/CashTypes';
 import { useEffect, useMemo, useState } from 'react';
 
 interface Props {
-   data: any;
+   data: PostsCashType[] | undefined;
    bg?: string;
 }
 export default function Teletype({

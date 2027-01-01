@@ -44,6 +44,40 @@ interface PostItemType {
    disableHoverEffect?: boolean;
 }
 
+interface LinkWrapperProps {
+   children: React.ReactNode;
+   href: string;
+   title: string;
+   disabled?: boolean;
+   className?: string;
+   linkClassName?: string;
+}
+
+/**
+ * Conditionally renders a Next.js `<Link>` or a plain `<div>`.
+ */
+const LinkWrapper = ({
+   children,
+   href,
+   title,
+   disabled,
+   className = '',
+   linkClassName = '',
+}: LinkWrapperProps) => {
+   if (disabled) {
+      return <div className={className}>{children}</div>;
+   }
+   return (
+      <Link
+         href={href}
+         title={title}
+         className={`${className} ${linkClassName}`.trim()}
+      >
+         {children}
+      </Link>
+   );
+};
+
 /**
  * A reusable card component for displaying a single post.
  *
@@ -79,32 +113,6 @@ interface PostItemType {
 const PostItem = ({ post }: { post: PostItemType }) => {
    const postLink = post.link || postLinkGenerator(post._id, post.title);
 
-   /**
-    * Conditionally renders a Next.js `<Link>` or a plain `<div>`.
-    */
-   const LinkWrapper = ({
-      children,
-      className = '',
-      linkClassName = '',
-   }: {
-      children: React.ReactNode;
-      className?: string;
-      linkClassName?: string;
-   }) => {
-      if (post.disableLinks) {
-         return <div className={className}>{children}</div>;
-      }
-      return (
-         <Link
-            href={postLink}
-            title={post.title}
-            className={`${className} ${linkClassName}`.trim()}
-         >
-            {children}
-         </Link>
-      );
-   };
-
    // Build dynamic card classes
    const cardClasses = [
       'group',
@@ -126,7 +134,12 @@ const PostItem = ({ post }: { post: PostItemType }) => {
    return (
       <div className={cardClasses}>
          <figure>
-            <LinkWrapper className="block">
+            <LinkWrapper
+               className="block"
+               href={postLink}
+               title={post.title}
+               disabled={post.disableLinks}
+            >
                <div className="relative">
                   <Image
                      src={post.imgurl || '/static/Image/logo.jpg'}
@@ -141,6 +154,9 @@ const PostItem = ({ post }: { post: PostItemType }) => {
          </figure>
          <div className="card-body">
             <LinkWrapper
+               href={postLink}
+               title={post.title}
+               disabled={post.disableLinks}
                className="card-title line-clamp-2"
                linkClassName="group-hover:text-indigo-700"
             >
