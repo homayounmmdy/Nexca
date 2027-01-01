@@ -1,7 +1,7 @@
-import axios from 'axios';
+import axios, { type AxiosInstance } from 'axios';
 
 class APIClient {
-   client: any;
+   client: AxiosInstance;
    constructor(baseURL: string) {
       this.client = axios.create({
          baseURL: baseURL,
