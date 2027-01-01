@@ -35,7 +35,7 @@ const Form = ({ buttonText, initialData, API, message }: ShareFormType) => {
          // Check if installed as PWA
          const isStandalone =
             window.matchMedia('(display-mode: standalone)').matches ||
-            (window.navigator as any).standalone === true;
+            (window.navigator as Navigator & { standalone?: boolean }).standalone === true;
 
          // Check notification permission
          const hasPermission = Notification.permission === 'granted';
