@@ -33,7 +33,7 @@ const DeleteBtn: React.FC<Props> = ({
       }
       return () => clearTimeout(timer);
    }, [isConfirmOpen]);
-   let isMaster = checkMaster();
+   const isMaster = checkMaster();
 
    const handleDelete = async () => {
       if (masterEditor && !isMaster) {

@@ -21,6 +21,7 @@ const ThemeBtn = () => {
     // Load theme preference
     const savedTheme = localStorage.getItem("theme");
     if (savedTheme) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- localStorage is browser-only; read it after mount to avoid a hydration mismatch
       setTheme(savedTheme);
       document.documentElement.setAttribute("data-theme", savedTheme);
     }
