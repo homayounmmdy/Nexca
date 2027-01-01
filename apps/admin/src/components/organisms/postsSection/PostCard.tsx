@@ -1,8 +1,9 @@
+import { PostsCashType } from '@/types/CashTypes';
 import { postLinkGenerator } from '@/util/ServerUtil';
 import Image from 'next/image';
 import Link from 'next/link';
 
-const PostCard = ({ post }: { post: any }) => {
+const PostCard = ({ post }: { post: PostsCashType & { link?: string } }) => {
    const postLink = post.link
       ? post.link
       : postLinkGenerator(post._id, post.title);

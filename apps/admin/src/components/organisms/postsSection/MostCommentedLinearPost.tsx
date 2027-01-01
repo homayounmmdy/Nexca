@@ -5,6 +5,8 @@ import useFetch from '@/hooks/useFetch';
 import { CommentsCashType, PostsCashType } from '@/types/CashTypes';
 import LinearPosts from './LinearPosts';
 
+type PostWithCommentCount = PostsCashType & { commentCount: number };
+
 const MostCommentedLinearPost = () => {
    // Fetch all posts
    const postsData = useFetch(ALL_POSTS_QUERY_KEY, POST_API_URL);
@@ -39,8 +41,8 @@ const MostCommentedLinearPost = () => {
             ...post,
             commentCount: commentCountMap[post._id] || 0,
          }))
-         .filter((post: any) => post.commentCount > 0) // Only include posts with comments
-         .sort((a: any, b: any) => b.commentCount - a.commentCount) // Sort by comment count (descending)
+         .filter((post: PostWithCommentCount) => post.commentCount > 0) // Only include posts with comments
+         .sort((a: PostWithCommentCount, b: PostWithCommentCount) => b.commentCount - a.commentCount) // Sort by comment count (descending)
          .slice(0, 4); // Get top 4
    };
 
@@ -52,7 +54,7 @@ const MostCommentedLinearPost = () => {
 
    return (
       <ul className="mb-3 flex flex-col gap-4">
-         {mostCommentedPosts.map((post: any) => {
+         {mostCommentedPosts.map((post: PostWithCommentCount) => {
             return <LinearPosts post={post} key={post._id} />;
          })}
       </ul>
