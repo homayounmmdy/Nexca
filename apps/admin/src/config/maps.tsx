@@ -1,4 +1,4 @@
-interface MapDataType {
+export interface MapDataType {
    secid: string;
    name: string;
 }
