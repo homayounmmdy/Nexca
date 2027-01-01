@@ -8,7 +8,7 @@
  * const requestHandler = new RequestHandler(UserModel, UserCache);
  */
 import { DEV_MODE } from '@/config/Constants';
-import { Model } from 'mongoose';
+import { FilterQuery, Model } from 'mongoose';
 import { NextResponse } from 'next/server';
 
 /**
@@ -84,12 +84,12 @@ class RequestHandler<
    async GetAll() {
       try {
          if (process.env.NEXT_PUBLIC_STATUS === DEV_MODE) {
-            return NextResponse.json<T[]>({ data: this.Cache } as any, {
+            return NextResponse.json({ data: this.Cache }, {
                status: 200,
             });
          } else {
             const data = await this.Model.find();
-            return NextResponse.json<T[]>({ data } as any, { status: 200 });
+            return NextResponse.json({ data }, { status: 200 });
          }
       } catch (error) {
          console.error(error);
@@ -128,7 +128,7 @@ class RequestHandler<
          if (process.env.NEXT_PUBLIC_STATUS === DEV_MODE) {
             const document = this.Cache.find((doc) => doc._id === id);
             if (document) {
-               return NextResponse.json<T>({ document } as any, {
+               return NextResponse.json({ document }, {
                   status: 200,
                });
             }
@@ -140,7 +140,7 @@ class RequestHandler<
                   { status: 404 }
                );
             }
-            return NextResponse.json<T>({ document } as any, { status: 200 });
+            return NextResponse.json({ document }, { status: 200 });
          }
       } catch (error) {
          console.error(error);
@@ -160,9 +160,9 @@ class RequestHandler<
          if (process.env.NEXT_PUBLIC_STATUS === DEV_MODE) {
             // Filter cache by template ID
             const documents = this.Cache.filter(
-               (doc: any) => doc[field] === id
+               (doc) => (doc as Record<string, unknown>)[field] === id
             );
-            return NextResponse.json<T[]>({ data: documents } as any, {
+            return NextResponse.json({ data: documents }, {
                status: 200,
             });
          } else {
@@ -170,8 +170,8 @@ class RequestHandler<
             const query: Record<string, unknown> = {};
             query[field] = id;
 
-            const documents = await this.Model.find(query as any);
-            return NextResponse.json<T[]>({ data: documents } as any, {
+            const documents = await this.Model.find(query as FilterQuery<T>);
+            return NextResponse.json({ data: documents }, {
                status: 200,
             });
          }
@@ -237,7 +237,7 @@ class RequestHandler<
     * @param {Error} err - The error object
     * @returns {NextResponse} - The response with the error
     */
-   ErrorResponse(err: any) {
+   ErrorResponse(err: unknown) {
       return NextResponse.json({ message: 'Error', err }, { status: 500 });
    }
 }

@@ -1,10 +1,25 @@
-import { Dispatch, SetStateAction } from 'react';
+import { ChangeEvent, Dispatch, SetStateAction } from 'react';
 import toast from 'react-hot-toast';
+
+import type { CategoryType } from '@/types/CashTypes';
+
+/** The subset of the Next.js app router that FormHandler relies on. */
+export interface FormRouter {
+   refresh: () => void;
+   push: (href: string) => void;
+}
+
+type FormFieldElement =
+   | HTMLInputElement
+   | HTMLTextAreaElement
+   | HTMLSelectElement;
+
+type WithCategories = { categories: CategoryType[] };
 
 /**
  * A class that handles form operations and interactions.
  */
-class FormHandler {
+class FormHandler<T extends object = Record<string, unknown>> {
    private loading: boolean = false;
 
    /**
@@ -14,18 +29,18 @@ class FormHandler {
     * @param router - Router object for navigation.
     */
    constructor(
-      private setForm: any,
+      private setForm: Dispatch<SetStateAction<T>>,
       private API_URL: string,
-      private router: any
+      private router: FormRouter
    ) {}
 
    /**
     * Handles change events for form inputs.
     * @param e - The change event.
     */
-   trakeChange = (e: React.ChangeEvent<any>) => {
+   trakeChange = (e: ChangeEvent<FormFieldElement>) => {
       const { name, value } = e.target;
-      this.setForm((prevState: any) => ({
+      this.setForm((prevState) => ({
          ...prevState,
          [name]: value,
       }));
@@ -36,7 +51,7 @@ class FormHandler {
     * @param content - The new content value.
     */
    trakeBodyChanges = (content: string) => {
-      this.setForm((prevState: any) => ({
+      this.setForm((prevState) => ({
          ...prevState,
          body: content,
       }));
@@ -52,7 +67,7 @@ class FormHandler {
     */
    async submit(
       e: React.FormEvent<HTMLFormElement>,
-      formData: any,
+      formData: unknown,
       id?: string,
       route?: string,
       message?: { create?: string; update?: string }
@@ -105,9 +120,12 @@ class FormHandler {
          name: categoryInput,
       };
 
-      this.setForm((prevState: { categories: any }) => ({
+      this.setForm((prevState) => ({
          ...prevState,
-         categories: [...prevState.categories, newCategory],
+         categories: [
+            ...((prevState as T & WithCategories).categories ?? []),
+            newCategory,
+         ],
       }));
       setCategoryInput(''); // Clear the input field
       toast.success('Category added successfully');
@@ -120,9 +138,9 @@ class FormHandler {
     */
    CategoryChanges = (e: React.ChangeEvent<HTMLInputElement>, id: number) => {
       const { value } = e.target;
-      this.setForm((prevState: { categories: any[] }) => ({
+      this.setForm((prevState) => ({
          ...prevState,
-         categories: prevState.categories.map((cat: { id: number }) =>
+         categories: (prevState as T & WithCategories).categories.map((cat) =>
             cat.id === id ? { ...cat, name: value } : cat
          ),
       }));
@@ -133,10 +151,10 @@ class FormHandler {
     * @param id - The ID of the category to be removed.
     */
    removeCategory = (id: number) => {
-      this.setForm((prevState: { categories: any[] }) => ({
+      this.setForm((prevState) => ({
          ...prevState,
-         categories: prevState.categories.filter(
-            (cat: { id: number }) => cat.id !== id
+         categories: (prevState as T & WithCategories).categories.filter(
+            (cat) => cat.id !== id
          ),
       }));
    };
