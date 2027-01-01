@@ -15,7 +15,7 @@ import CategoryList from '@/app/(features)/admin/components/CategoryList';
 const PostCategories = () => {
    const postId = GetIdOfPost();
    const { data: post, isLoading } = useSinglePost(postId);
-   let master = checkMaster();
+   const master = checkMaster();
    const router = useRouter();
 
    const startingTicketData = {
