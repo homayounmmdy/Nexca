@@ -23,7 +23,7 @@ const Services: React.FC = () => {
 
   const sortedData = data ? [...data].sort((a, b) => a.secid - b.secid) : [];
   const postCounts = posts?.reduce(
-    (acc: any, post: PostsCashType) => {
+    (acc: Record<string, number>, post: PostsCashType) => {
       const serviceId = post.services;
       if (serviceId) {
         acc[serviceId] = (acc[serviceId] || 0) + 1;
