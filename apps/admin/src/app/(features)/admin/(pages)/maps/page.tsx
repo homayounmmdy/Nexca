@@ -38,6 +38,7 @@ const Posts = () => {
   const [isFilterOpen, setIsFilterOpen] = useState(false);
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- keep the locally filtered copy in sync when the fetched data changes
     setPosts(data?.data || []);
   }, [data]);
 
