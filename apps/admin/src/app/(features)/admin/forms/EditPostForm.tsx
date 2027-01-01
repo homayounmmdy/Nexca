@@ -27,7 +27,7 @@ import TiptapEditor from '../components/TiptapEditor';
 const EditPostForm = ({ post }: { post: PostsCashType }) => {
    const EDITMODE = post._id !== 'new';
    const router = useRouter();
-   let master = checkMaster();
+   const master = checkMaster();
 
    const startingTicketData = {
       title: EDITMODE ? post.title : '',

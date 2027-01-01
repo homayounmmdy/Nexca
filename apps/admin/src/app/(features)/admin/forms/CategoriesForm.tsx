@@ -4,7 +4,11 @@ import { Button, Input } from '@nexca/ui';
 import FormHandler from '@/util/handler/FormHandler';
 import { useState } from 'react';
 
-const CategoriesForm = ({ handler }: { handler: FormHandler }) => {
+const CategoriesForm = <T extends object>({
+   handler,
+}: {
+   handler: FormHandler<T>;
+}) => {
    const [categoryInput, setCategoryInput] = useState('');
    return (
       <div className="mt-2 flex w-full gap-2">
