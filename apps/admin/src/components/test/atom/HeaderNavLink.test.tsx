@@ -11,7 +11,13 @@ vi.mock('next/navigation', () => ({
 
 // Mock next/link
 vi.mock('next/link', () => ({
-   default: ({ children, href, title, className, ...rest }: any) => (
+   default: ({
+      children,
+      href,
+      title,
+      className,
+      ...rest
+   }: React.AnchorHTMLAttributes<HTMLAnchorElement> & { href: string }) => (
       <a
          href={href}
          title={title}

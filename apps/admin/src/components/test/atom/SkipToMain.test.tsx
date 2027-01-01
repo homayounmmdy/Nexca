@@ -7,7 +7,12 @@ import { SkipToMain } from '@/components/atoms';
 // Mock next/link since we're not testing Next.js routing
 vi.mock('next/link', () => {
    return {
-      default: ({ href, className, children, ...props }: any) => (
+      default: ({
+         href,
+         className,
+         children,
+         ...props
+      }: React.AnchorHTMLAttributes<HTMLAnchorElement> & { href: string }) => (
          <a href={href} className={className} {...props}>
             {children}
          </a>
