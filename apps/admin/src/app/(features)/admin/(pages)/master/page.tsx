@@ -1,6 +1,7 @@
 'use client';
 import { Button, Input } from '@nexca/ui';
 import { MASTER_KEY } from '@/config/Constants';
+import { verifyMasterKey } from '@/util/AuthActions';
 import RouteConfig from '@/config/RouteConfig';
 import { useRouter } from 'next/navigation';
 import React, { useEffect, useState } from 'react';
@@ -18,14 +19,14 @@ const MasterEditorPage: React.FC = () => {
       }
    }, [router]);
 
-   const handleLogin = () => {
-      const KEY = process.env.NEXT_PUBLIC_MASTER_EDITOR_KEY;
-      if (password == `${KEY}`) {
+   const handleLogin = async () => {
+      const result = await verifyMasterKey(password);
+      if (result.ok) {
          toast.success("you're welcome");
          localStorage.setItem(MASTER_KEY, '' + true);
          router.push(RouteConfig.admin.base);
       } else {
-         toast.error('Invalid key');
+         toast.error(result.error ?? 'Invalid key');
       }
    };
    return (
