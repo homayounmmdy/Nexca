@@ -1,7 +1,7 @@
 import react from "@vitejs/plugin-react";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { defineConfig } from "vitest/config.js";
+import { defineConfig } from "vitest/config";
 
 // Because this is an ES Module (.mts), we can use import.meta.url
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
