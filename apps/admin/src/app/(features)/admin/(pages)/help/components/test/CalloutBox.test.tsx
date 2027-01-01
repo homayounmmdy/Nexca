@@ -63,7 +63,7 @@ describe('Callout Box component', () => {
          ({ color, expectedTextClass, expectedBorderClass }) => {
             const title = `${color} Title`;
 
-            render(<CalloutBox title={title} color={color as any} />);
+            render(<CalloutBox title={title} color={color as React.ComponentProps<typeof CalloutBox>['color']} />);
 
             const calloutBox = screen.getByTestId('callout-box');
             const titleElement = screen.getByText(title);
