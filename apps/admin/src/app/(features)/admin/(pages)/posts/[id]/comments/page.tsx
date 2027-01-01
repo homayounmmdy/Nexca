@@ -10,7 +10,7 @@ import { GetIdOfPost } from '@/util/Util';
 const PostCommentsPage = () => {
    const { data, loading } = useFetch(COMMENTS_KEY, COMMENTS_API_URL);
    const postId = GetIdOfPost();
-   const comments = data?.filter((item: any) => item.postId == postId);
+   const comments = data?.filter((item: CommentsCashType) => item.postId == postId);
 
    if (loading) {
       return <Spinner />;
