@@ -8,9 +8,10 @@ import {
    GL_MAP_DATA,
    IS_MAP_DATA,
    SE_MAP_DATA,
+   type MapDataType,
 } from '../maps';
 
-const validateMapDataArray = (dataArray: any[], countryCode: string) => {
+const validateMapDataArray = (dataArray: MapDataType[], countryCode: string) => {
    describe(`${countryCode}_MAP_DATA`, () => {
       it('should be an array', () => {
          expect(Array.isArray(dataArray)).toBe(true);
