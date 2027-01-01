@@ -59,7 +59,7 @@ export type FallbackProps = {
 
 export type ShareFormType = {
   buttonText: string;
-  initialData: any;
+  initialData: Record<string, string>;
   API: string;
   message?: { create?: string; update?: string };
 };

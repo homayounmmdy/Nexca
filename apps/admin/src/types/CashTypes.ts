@@ -44,7 +44,7 @@ export type SectionCashType = {
    templates: string;
    name: string;
    secid: number;
-   activate: Boolean;
+   activate: boolean;
 } & Omit<BaseType, 'body'>;
 
 export type ContactsCashType = {
