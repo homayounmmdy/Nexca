@@ -7,7 +7,7 @@ import MusicPlayer from '@/components/organisms/MusicPlayer';
 import { COMMENTS_API_URL } from '@/config/apiConstants';
 import { COMMENTS_KEY } from '@/config/Constants';
 import useFetch from '@/hooks/useFetch';
-import { CommentsCashType } from '@/types/CashTypes';
+import { CommentsCashType, PostsCashType } from '@/types/CashTypes';
 import DOMPurify from 'isomorphic-dompurify';
 import Image from 'next/image';
 import Comment from './Comment';
@@ -15,7 +15,7 @@ import ReadPost from './ReadPost';
 import RenderTags from './RenderTags';
 import SharePost from './SharePost';
 
-const NewsBody = ({ post }: { post: any }) => {
+const NewsBody = ({ post }: { post: PostsCashType }) => {
    const text = `${post?.title}. ${post?.description}`;
    const PostBody = DOMPurify.sanitize(post.body);
 
@@ -26,7 +26,7 @@ const NewsBody = ({ post }: { post: any }) => {
       message: '',
    };
    const { data } = useFetch(COMMENTS_KEY, COMMENTS_API_URL);
-   const comments = data?.filter((item: any) => item.postId == post._id);
+   const comments = data?.filter((item: CommentsCashType) => item.postId == post._id);
    return (
       <>
          {post.postType === '1' && (
@@ -44,9 +44,9 @@ const NewsBody = ({ post }: { post: any }) => {
          )}
          {post.postType === '2' && (
             <MusicPlayer
-               url={post.field}
+               url={post.field ?? ''}
                title={post.title}
-               artist={post.author}
+               artist={post.author ?? ''}
                coverImage={post.imgurl}
             />
          )}
@@ -56,7 +56,7 @@ const NewsBody = ({ post }: { post: any }) => {
                   <ReadPost text={text} />
                </div>
 
-               <NexcaMark master={post.masterEditor} />
+               <NexcaMark master={post.masterEditor ?? false} />
             </div>
          )}
          <div
@@ -81,7 +81,7 @@ const NewsBody = ({ post }: { post: any }) => {
             description={post.description}
             POSTURL={`/posts/${post._id}`}
          />
-         {post.categories?.length > 0 && (
+         {!!post.categories?.length && (
             <div className="my-3 flex items-center gap-3">
                <span className="font-bold">Categories:</span>
                <RenderTags post={post} />

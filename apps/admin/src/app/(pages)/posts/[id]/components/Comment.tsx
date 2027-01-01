@@ -11,7 +11,7 @@ interface Props {
 }
 
 const Comment = ({ comment }: { comment: Props }) => {
-   let master = checkMaster();
+   const master = checkMaster();
 
    return (
       <>

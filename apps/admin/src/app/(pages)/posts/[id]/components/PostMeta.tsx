@@ -1,18 +1,18 @@
 import { FormatTime } from '@/components/molecules';
 import SiteConfig from '@nexca/config';
-import { CategoryType } from '@/types/CashTypes';
+import { CategoryType, PostsCashType } from '@/types/CashTypes';
 import { ParamValue } from 'next/dist/server/request/params';
 
-const PostMeta = ({ post, slug }: { post: any; slug: ParamValue }) => {
+const PostMeta = ({ post, slug }: { post: PostsCashType; slug: ParamValue }) => {
    const API_URL = process.env.NEXT_PUBLIC_API_URL;
 
    const title = post.title.slice(0, 60);
    const description = post.description.slice(0, 150);
    const url = `${API_URL}/posts/${post._id}/${slug}`;
    const lang = 'en';
-   const categories = post.categories?.map(
-      (category: CategoryType) => category.name
-   );
+   const categories = post.categories
+      ?.map((category: CategoryType) => category.name)
+      .join(', ');
    const imageURL = !post.imgurl
       ? `${API_URL}/static/Image/logo.jpg`
       : post.imgurl;
@@ -47,7 +47,7 @@ const PostMeta = ({ post, slug }: { post: any; slug: ParamValue }) => {
             name="robots"
             content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"
          />
-         {post.categories?.length > 0 && (
+         {!!post.categories?.length && (
             <meta name="keywords" content={categories} />
          )}
          <link rel="preload" href={imageURL} as="image" />
@@ -76,7 +76,7 @@ const PostMeta = ({ post, slug }: { post: any; slug: ParamValue }) => {
 
          <meta property="article:author" content={SiteConfig.name} />
          <meta property="article:section" content={post.services} />
-         {post.categories?.length > 0 && (
+         {!!post.categories?.length && (
             <meta name="article:tag" content={categories} />
          )}
          <meta property="article:published_time" content={createAt} />
