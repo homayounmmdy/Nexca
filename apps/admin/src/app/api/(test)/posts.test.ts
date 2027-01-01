@@ -1,4 +1,4 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { describe, it, expect, vi, beforeEach, type Mock } from 'vitest';
 import { GET, POST } from '@/app/api/posts/route';
 import RequestHandler from '@/util/handler/RequestHandler';
 import PostsCash from '@/cash/PostsCash';
@@ -17,9 +17,9 @@ vi.mock('@/cash/PostsCash', () => ({
 const consoleErrorSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
 
 describe('Posts Route', () => {
-   let mockGetAll: any;
-   let mockPost: any;
-   let mockFindPaginated: any;
+   let mockGetAll: Mock;
+   let mockPost: Mock;
+   let mockFindPaginated: Mock;
 
    beforeEach(() => {
       vi.clearAllMocks();
@@ -28,11 +28,13 @@ describe('Posts Route', () => {
       mockPost = vi.fn();
       mockFindPaginated = vi.fn();
 
-      (RequestHandler as any).mockImplementation(() => ({
-         GetAll: mockGetAll,
-         Post: mockPost,
-         FindPaginated: mockFindPaginated,
-      }));
+      vi.mocked(RequestHandler).mockImplementation(function () {
+         return {
+            GetAll: mockGetAll,
+            Post: mockPost,
+            FindPaginated: mockFindPaginated,
+         } as never;
+      });
    });
 
    // ======================
@@ -57,12 +59,10 @@ describe('Posts Route', () => {
    // ======================
 
    it('should return paginated response when page and limit are provided', async () => {
-      const mockData: PostsCashType[] = [
-         // @ts-ignore
+      const mockData = [
          { _id: '1', title: 'Post 1', body: '...' },
-         // @ts-ignore
          { _id: '2', title: 'Post 2', body: '...' },
-      ];
+      ] as unknown as PostsCashType[];
       mockFindPaginated.mockResolvedValue({
          data: mockData,
          total: 25,

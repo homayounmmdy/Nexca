@@ -1,4 +1,4 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { describe, it, expect, vi, beforeEach, type Mock } from 'vitest';
 import { DELETE } from '@/app/api/emails/[id]/route';
 import RequestHandler from '@/util/handler/RequestHandler';
 import EmailCash from '@/cash/EmailCash';
@@ -13,7 +13,7 @@ vi.mock('@/cash/EmailCash', () => ({
 }));
 
 describe('Emails [id] Route', () => {
-   let mockDelete: any;
+   let mockDelete: Mock;
 
    const params = { params: { id: '202' } };
 
@@ -22,9 +22,11 @@ describe('Emails [id] Route', () => {
 
       mockDelete = vi.fn();
 
-      (RequestHandler as any).mockImplementation(() => ({
-         DELETE: mockDelete,
-      }));
+      vi.mocked(RequestHandler).mockImplementation(function () {
+         return {
+            DELETE: mockDelete,
+         } as never;
+      });
    });
 
    it('should call handler.DELETE with id', async () => {

@@ -1,4 +1,4 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { describe, it, expect, vi, beforeEach, type Mock } from 'vitest';
 import { GET, PUT, DELETE } from '@/app/api/textadv/[id]/route';
 import RequestHandler from '@/util/handler/RequestHandler';
 import TextAdvCash from '@/cash/TextAdvCash';
@@ -13,9 +13,9 @@ vi.mock('@/cash/TextAdvCash', () => ({
 }));
 
 describe('TextAdv [id] Route', () => {
-   let mockGet: any;
-   let mockPut: any;
-   let mockDelete: any;
+   let mockGet: Mock;
+   let mockPut: Mock;
+   let mockDelete: Mock;
 
    const params = { params: { id: '606' } };
 
@@ -26,11 +26,13 @@ describe('TextAdv [id] Route', () => {
       mockPut = vi.fn();
       mockDelete = vi.fn();
 
-      (RequestHandler as any).mockImplementation(() => ({
-         Get: mockGet,
-         PUT: mockPut,
-         DELETE: mockDelete,
-      }));
+      vi.mocked(RequestHandler).mockImplementation(function () {
+         return {
+            Get: mockGet,
+            PUT: mockPut,
+            DELETE: mockDelete,
+         } as never;
+      });
    });
 
    it('should call handler.Get with id', async () => {

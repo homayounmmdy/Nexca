@@ -1,4 +1,4 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { describe, it, expect, vi, beforeEach, type Mock } from 'vitest';
 import { GET, POST } from '@/app/api/emails/route';
 import RequestHandler from '@/util/handler/RequestHandler';
 import EmailCash from '@/cash/EmailCash';
@@ -13,8 +13,8 @@ vi.mock('@/cash/EmailCash', () => ({
 }));
 
 describe('Emails Route', () => {
-   let mockGetAll: any;
-   let mockPost: any;
+   let mockGetAll: Mock;
+   let mockPost: Mock;
 
    beforeEach(() => {
       vi.clearAllMocks();
@@ -22,10 +22,12 @@ describe('Emails Route', () => {
       mockGetAll = vi.fn();
       mockPost = vi.fn();
 
-      (RequestHandler as any).mockImplementation(() => ({
-         GetAll: mockGetAll,
-         Post: mockPost,
-      }));
+      vi.mocked(RequestHandler).mockImplementation(function () {
+         return {
+            GetAll: mockGetAll,
+            Post: mockPost,
+         } as never;
+      });
    });
 
    it('should call RequestHandler.GetAll', async () => {

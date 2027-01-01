@@ -1,4 +1,4 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { describe, it, expect, vi, beforeEach, type Mock } from 'vitest';
 import { GET } from '@/app/api/posts/services/[id]/route';
 import RequestHandler from '@/util/handler/RequestHandler';
 import PostsCash from '@/cash/PostsCash';
@@ -13,7 +13,7 @@ vi.mock('@/cash/PostsCash', () => ({
 }));
 
 describe('Posts Services [id] Route', () => {
-   let mockGetByField: any;
+   let mockGetByField: Mock;
 
    const params = { params: { id: 'svc-808' } };
 
@@ -22,9 +22,11 @@ describe('Posts Services [id] Route', () => {
 
       mockGetByField = vi.fn();
 
-      (RequestHandler as any).mockImplementation(() => ({
-         GetByField: mockGetByField,
-      }));
+      vi.mocked(RequestHandler).mockImplementation(function () {
+         return {
+            GetByField: mockGetByField,
+         } as never;
+      });
    });
 
    it('should call handler.GetByField with "services" and id', async () => {
