@@ -9,6 +9,7 @@ const Settings = () => {
    useEffect(() => {
       const storedPages = localStorage.getItem('adminPages');
       if (storedPages) {
+         // eslint-disable-next-line react-hooks/set-state-in-effect -- localStorage is browser-only; read it after mount to avoid a hydration mismatch
          setPages(JSON.parse(storedPages));
       }
    }, []);
