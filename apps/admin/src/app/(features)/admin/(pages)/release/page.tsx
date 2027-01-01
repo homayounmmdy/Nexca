@@ -25,7 +25,7 @@ const AdminReleasePage: React.FC = () => {
     ? [...sections].sort((a, b) => a.createdAt - b.createdAt)
     : [];
 
-  let masterEditor = checkMaster();
+  const masterEditor = checkMaster();
   return (
     <>
       <div className="overflow-x-auto">
