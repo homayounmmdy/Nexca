@@ -17,6 +17,7 @@ export default function OnlineStatusProvider({
       window.addEventListener('online', handleOnline);
       window.addEventListener('offline', handleOffline);
 
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- navigator.onLine is browser-only; sync it after mount
       setIsOnline(navigator.onLine);
 
       return () => {
