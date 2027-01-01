@@ -1,3 +1,4 @@
+import type { Mock } from 'vitest';
 import toast from 'react-hot-toast';
 import FormHandler from '../../../util/handler/FormHandler';
 
@@ -11,8 +12,8 @@ vi.mock('react-hot-toast', () => ({
 
 describe('FormHandler', () => {
    let formHandler: FormHandler;
-   let setFormMock: any;
-   let routerMock: any;
+   let setFormMock: Mock;
+   let routerMock: { refresh: Mock; push: Mock };
 
    beforeEach(() => {
       setFormMock = vi.fn();
