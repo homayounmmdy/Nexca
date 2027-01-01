@@ -34,6 +34,7 @@ const NavLink: React.FC = () => {
       if (storedPages) {
          // If local storage data exists, use it
          const parsedPages = JSON.parse(storedPages);
+         // eslint-disable-next-line react-hooks/set-state-in-effect -- localStorage is browser-only; read it after mount to avoid a hydration mismatch
          setFilteredData(parsedPages);
       } else {
          // If no local storage data, use the default adminPages
