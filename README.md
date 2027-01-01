@@ -1,87 +1,119 @@
-# Nexca | Your lovely Admin Panel
+# Nexca
 
 > [!NOTE]
-> **📌 A Note About This Project**
-> 
-> We would like to kindly share some background on this repository. Nexca was originally started in February 2024 as a personal playground to experiment with new tools, features, and tech stacks. Active development officially concluded in February 2026.
-> 
-> Because this project served primarily as a testing ground and a personal showcase rather than a formal product, the tech stack changed frequently, and some parts of the codebase may be incomplete. Features were often added or removed based purely on what was being tested at the time, so it is not intended or recommended for production use. 
-> 
-> Please kindly note that there is no future roadmap, ongoing maintenance plan, or official support for this project. We hope you find the code inspiring and enjoy exploring the technical experiments within, and we sincerely appreciate your understanding!
+> Nexca started in February 2024 as a personal playground for trying out new tools and
+> tech stacks. It is a showcase project, not a supported product: there is no roadmap or
+> official support, and it is not recommended for production use as-is. Enjoy exploring it!
 
-![1000000339](https://github.com/user-attachments/assets/f81b403d-79f7-4e75-aff6-1dfe27b3897e)
+![Nexca](https://github.com/user-attachments/assets/f81b403d-79f7-4e75-aff6-1dfe27b3897e)
 
-Experience the power of an open-source CMS built with Next.js. Effortlessly manage content, streamline workflows, and connect with your audience—perfect for agencies, bloggers, and creators.
+Nexca is an open-source CMS and admin panel built with Next.js. It lets agencies, bloggers
+and creators manage posts, sections, services, ads, releases, contacts and maps from one
+dashboard, and publish them through a set of ready-made news templates.
 
-![1000000340](https://github.com/user-attachments/assets/4e4cccd9-7ba9-4893-ae96-0448793d2973)
+- Live demo: <https://nexca.vercel.app>
+- In-app help: <https://nexca.vercel.app/admin/help>
+- Docs: <https://nexca-docs.vercel.app/>
 
-Nexca is your go-to platform for creating powerful admin panels. Manage data, share thoughts, and connect with your audience easily, whether you're an agency or an individual looking to build your brand.
+## Features
 
-![1000000338](https://github.com/user-attachments/assets/29f5676f-6868-4ee0-aa91-50689ef162ba)
+- **Nexca theme**: an indigo design system built on Tailwind CSS 4 and daisyUI 5, with a
+  light `nexca` theme and a `nexca-dark` theme picked automatically from the OS setting
+  (other daisyUI themes stay selectable in the settings).
+- **Glass header**: a glassmorphism header with pill navigation and a mobile menu.
+- **Unified landing page**: one consistent indigo design across every landing section.
+- **Interactive maps**: a world map and per-country maps powered by
+  [`svg-world-maps`](https://www.npmjs.com/package/svg-world-maps), covering 210 countries.
+  Country map data is served as static JSON and loaded on demand.
+- **Admin panel**: create and edit posts (rich text editor built on Tiptap), sections,
+  services, text and image ads, releases, map stories, contacts and newsletter emails.
+- **Templates**: several front-end news templates (default, Chronicle, AI Hub, Bank News,
+  Music) driven by the content in the admin panel.
+- **Marketing site**: a small Vite + React site (About, Privacy Policy) that shares its pages
+  with the admin app through the `@nexca/marketing-pages` package.
+- **Server-side login**: admin credentials are checked on the server and never shipped to
+  the browser.
 
-For detailed documentation, visit the [Official Nexca Docs](https://nexca-docs.vercel.app/).  
-For a detailed explanation of each section, visit the [Help Page](https://nexca.vercel.app/admin/help).
+## Monorepo layout
 
-![1000000341](https://github.com/user-attachments/assets/15eeddd0-c2b9-49ff-aadc-17ae0e816f2a)
+This is an npm workspaces + [Turborepo](https://turborepo.com) monorepo.
 
-## Getting Started
+```text
+apps/
+  admin/              Next.js 16 app: public site, templates, maps and the admin panel
+  marketing/          Vite + React marketing site
+packages/
+  config/             @nexca/config: shared site configuration (name, URLs, SEO)
+  marketing-pages/    @nexca/marketing-pages: About and Privacy Policy pages
+  templates/          @nexca/templates: template components (with Storybook)
+  ui/                 @nexca/ui: shared UI components (with Storybook)
+```
 
-### Prerequisites
+## Requirements
 
-Before you begin, ensure you have met the following requirements:
+- Node.js 20.9 or newer (Node 22 LTS recommended)
+- npm 10 or newer
+- A MongoDB database (local or hosted, e.g. MongoDB Atlas) for the admin data.
+  Set `NEXT_PUBLIC_STATUS=dev` to run on the bundled sample data instead.
 
-- Node.js version 18.17.0 or above
+## Getting started
 
-### Installation
+```bash
+git clone https://github.com/homayounmmdy/Nexca.git
+cd Nexca
+npm install
 
-1. **Clone the repository:**
-   ```bash
-   git clone https://github.com/homayounmmdy/nexca.git
-   ```
-2. **Navigate to the project directory:**
+# configure the admin app
+cp .env.example apps/admin/.env.local
+# then edit apps/admin/.env.local
 
-   ```bash
-   cd nexca
-   ```
+npm run dev:admin        # http://localhost:3000
+```
 
-3. **Install the dependencies:**
-   ```bash
-   npm install
-   ```
+Sign in at `/login` with the `ADMIN_USERNAME` / `ADMIN_PASSWORD` you set.
 
-### Configuration
+## Scripts
 
-1. **Copy the sample environment file and rename it:**
+Run these from the repository root:
 
-   ```bash
-   cp .env.sample .env.local
-   ```
+| Script                  | What it does                                            |
+| ----------------------- | ------------------------------------------------------- |
+| `npm run dev:admin`     | Start the admin app (Next.js) in development mode       |
+| `npm run dev:marketing` | Start the marketing site (Vite) in development mode     |
+| `npm run build`         | Build every workspace that has a `build` script         |
+| `npm run lint`          | Lint the apps with ESLint (via Turborepo)               |
+| `npm test`              | Run the test suites (via Turborepo)                     |
+| `npm run format`        | Format the code with Prettier                           |
 
-2. **Create your own `.env` file and customize the configuration as needed:**
-   - Open the `.env.local` file and edit the values according to your setup.
-   - Ensure all necessary environment variables are configured.
+Inside `apps/admin` there are also `npm run test:ui`, `npm run coverage` and
+`npm run sync-maps` (re-downloads the country map data from `svg-world-maps-data`).
+`packages/ui` and `packages/templates` each have `npm run storybook`.
 
-### Running the Project
+## Environment variables
 
-1. **Start the development server:**
+All variables are read by `apps/admin`. See [`.env.example`](./.env.example).
 
-   ```bash
-   npm run dev
-   ```
+| Variable                | Required | Description                                                                 |
+| ----------------------- | -------- | --------------------------------------------------------------------------- |
+| `MONGODB_URI`           | yes      | MongoDB connection string                                                   |
+| `ADMIN_USERNAME`        | yes      | Admin login username (server-side only)                                     |
+| `ADMIN_PASSWORD`        | yes      | Admin login password (server-side only)                                     |
+| `SHOW_DEMO_CREDENTIALS` | no       | `true` shows the admin credentials on the login page (public demo only)     |
+| `MASTER_EDITOR_KEY`     | no       | Key for the master editor page (server-side only)                           |
+| `API_URL`               | yes      | Absolute base URL of the deployment, used for server-side fetches           |
+| `NEXT_PUBLIC_API_URL`   | yes      | Same base URL, used for links in the browser                                |
+| `NEXT_PUBLIC_STATUS`    | no       | `dev` serves bundled sample data instead of MongoDB                         |
 
-2. **Access the admin panel:**
-   - Open your browser and go to `http://localhost:3000` (or the port number specified in your `.env` file).
-   - Enjoy the admin panel.
+## Deployment
 
+The admin app is a standard Next.js app and deploys well to Vercel: create a project with
+**Root Directory** `apps/admin`, keep the default build command, and add the environment
+variables above. The marketing site builds to static files (`apps/marketing/dist`) that any
+static host can serve.
 
 ## Contributing
 
-If you want to contribute to this project, please follow these steps:
+Contributions are welcome. Please read [CONTRIBUTING.md](./CONTRIBUTING.md) and the
+[commit guidelines](./COMMIT_GUIDELINES.md) (Conventional Commits).
 
-1. Fork the repository.
-2. Create a new branch (`git checkout -b feature-branch`).
-3. Make your changes.
-4. Commit your changes (`git commit -m 'Add some feature'`).
-5. Push to the branch (`git push origin feature-branch`).
-6. Open a Pull Request.
-```
+See [CHANGELOG.md](./CHANGELOG.md) for release notes.

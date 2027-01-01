@@ -3,20 +3,50 @@
   "ui": "tui",
   "tasks": {
     "build": {
-      "dependsOn": ["^build"],
-      "inputs": ["$TURBO_DEFAULT$", ".env*"],
-      "outputs": [".next/**", "!.next/cache/**"],
-      "env": ["API_URL*", "NEXT_PUBLIC_API_URL", "MONGODB_URI", "NEXT_PUBLIC_PASSWORD" , "NEXT_PUBLIC_USERNAME", "NEXT_PUBLIC_STATUS", "NEXT_PUBLIC_MASTER_EDITOR_KEY"] 
+      "dependsOn": [
+        "^build"
+      ],
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        ".env*"
+      ],
+      "outputs": [
+        ".next/**",
+        "!.next/cache/**",
+        "dist/**"
+      ],
+      "env": [
+        "API_URL",
+        "NEXT_PUBLIC_API_URL",
+        "MONGODB_URI",
+        "NEXT_PUBLIC_STATUS",
+        "ADMIN_USERNAME",
+        "ADMIN_PASSWORD",
+        "SHOW_DEMO_CREDENTIALS",
+        "NEXT_PUBLIC_USERNAME",
+        "NEXT_PUBLIC_PASSWORD",
+        "NEXT_PUBLIC_MASTER_EDITOR_KEY",
+        "MASTER_EDITOR_KEY"
+      ]
     },
     "lint": {
-      "dependsOn": ["^lint"]
+      "dependsOn": [
+        "^lint"
+      ]
     },
     "check-types": {
-      "dependsOn": ["^check-types"]
+      "dependsOn": [
+        "^check-types"
+      ]
     },
     "dev": {
       "cache": false,
       "persistent": true
+    },
+    "test": {
+      "outputs": [
+        "coverage/**"
+      ]
     }
   }
 }
