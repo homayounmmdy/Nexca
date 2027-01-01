@@ -3,6 +3,14 @@
   "version": "4.0.0",
   "private": true,
   "description": "Experience the power of an open-source CMS built with Next.js. Effortlessly manage content, streamline workflows, and connect with your audience—perfect for agencies, bloggers, and creators.",
+  "homepage": "https://nexca.vercel.app",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/homayounmmdy/Nexca.git"
+  },
+  "bugs": {
+    "url": "https://github.com/homayounmmdy/Nexca/issues"
+  },
   "workspaces": [
     "apps/*",
     "packages/*"
@@ -31,7 +39,17 @@
     "node": ">=20.9.0"
   },
   "packageManager": "npm@10.5.0",
-  "keywords": [],
-  "author": "",
+  "keywords": [
+    "cms",
+    "nextjs",
+    "admin-panel",
+    "headless-cms",
+    "tailwindcss",
+    "daisyui",
+    "mongodb",
+    "monorepo",
+    "turborepo"
+  ],
+  "author": "homayounmmdy",
   "license": "ISC"
 }

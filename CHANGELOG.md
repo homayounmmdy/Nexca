@@ -4,6 +4,17 @@ All notable changes to Nexca are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## Unreleased
+
+### Documentation
+
+- README: badges, table of contents, tech stack, testing and CI, troubleshooting and credits
+  sections; documented the legacy `NEXT_PUBLIC_*` login fallback.
+- New READMEs for every package (`config`, `marketing-pages`, `templates`, `ui`) and fuller
+  READMEs for the `admin` and `marketing` apps.
+- Rewrote CONTRIBUTING.md for the current monorepo, and retitled COMMIT_GUIDELINES.md.
+- Added SECURITY.md, issue templates and a pull request template.
+
 ## 4.0.0 - 2027-01-01
 
 ### Highlights
@@ -44,7 +55,8 @@ All notable changes to Nexca are documented here. The format follows
 - `npm test` works again: committed Vitest config for the admin app, a single shared React
   copy, `svg-world-maps` inlined for tests, and the API route tests updated for Vitest 4.
 - `npm run lint` passes: `any` types replaced with real types, `@ts-ignore` removed.
-- Removed the exposed `NEXT_PUBLIC_USERNAME` / `NEXT_PUBLIC_PASSWORD` login fallback.
+- Removed the hard-coded default login credentials; the legacy `NEXT_PUBLIC_*` names are now
+  checked only on the server.
 
 ### Upgrade notes
 
@@ -52,3 +64,5 @@ All notable changes to Nexca are documented here. The format follows
   `ADMIN_PASSWORD`, and `NEXT_PUBLIC_MASTER_EDITOR_KEY` with `MASTER_EDITOR_KEY`.
   There is no built-in fallback password any more: login stays disabled until the variables
   are set. See `.env.example`.
+- For a smooth upgrade, the legacy `NEXT_PUBLIC_*` names are still read on the server as a
+  fallback, but they end up in the browser bundle, so switch to the new names soon.

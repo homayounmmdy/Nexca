@@ -1,79 +1,67 @@
-### Contributing to Nexca 🚀
+# Contributing to Nexca
 
-Welcome to **Nexca**! We appreciate your interest in contributing to our project. Whether you're new to open-source or a seasoned developer, follow these steps to contribute to Nexca. Let's make something awesome together!
+Thanks for your interest in Nexca! Bug fixes, features and documentation improvements are
+all welcome. Nexca is a showcase project, so reviews may take a while.
 
-### 1. Explore the Repository 🧭
+## 1. Find something to work on
 
-Start by visiting the [Nexca repository](https://github.com/homayounmmdy/Nexca). Look through the README, documentation, and open issues to get familiar with the project. You'll find areas where we need help, such as new features, bug fixes, or improving documentation.
+Browse the [issues](https://github.com/homayounmmdy/Nexca/issues), or open a new one with
+the bug report or feature request template. For bigger changes, please open an issue first
+so we can agree on the approach.
 
-### 2. Choose an Issue 🎯
+## 2. Set up the project
 
-Once you're familiar with the project, go to the **Issues** tab and pick something you want to work on. Issues are labeled to help you identify the type of contribution:
-
-- 🐛 Bug fixes
-- 💡 New feature ideas
-- 📄 Documentation improvements
-
-Feel free to ask questions on the issue if you need clarification. The maintainers are happy to guide you!
-
-### 3. Fork the Repository 🍴
-
-Next, fork the Nexca repo to your GitHub account:
-
-1. Click the **Fork** button in the top-right corner of the repository.
-2. Clone your fork to your local machine:
-
-   ```bash
-   git clone https://github.com/YOUR-USERNAME/Nexca.git
-   ```
-
-### 4. Create a New Branch 🌿
-
-To start working on the issue, create a new branch in your local repo. This keeps your changes organized and separate from the main branch:
+Fork the repository, then:
 
 ```bash
-git checkout -b issue-name
+git clone https://github.com/YOUR-USERNAME/Nexca.git
+cd Nexca
+npm install                         # Node.js 20.9+ required
+cp .env.example apps/admin/.env.local
+npm run dev:admin                   # http://localhost:3000
 ```
 
-Be sure to name your branch something meaningful, like `fix-bug-#123` or `add-feature-xyz`.
+Set `NEXT_PUBLIC_STATUS=dev` in `apps/admin/.env.local` to work without MongoDB. See the
+[README](./README.md) for every script and environment variable.
 
-### 5. Make Your Changes 💻
-
-Now, you're ready to code! Solve the issue, add tests if necessary, and ensure your code follows the project's guidelines.
-
-### 6. Commit Your Changes 🔐
-
-Once you're happy with your work, commit your changes. To keep our commit history clean, readable, and automated, we strictly follow the **Conventional Commits** specification.
-
-👉 **Please read our [Commit Guidelines](./COMMIT_GUIDELINES.md) before committing.**
-
-Here is an example of a properly formatted commit:
+## 3. Make your change
 
 ```bash
-git add .
-git commit -m "fix(ui): resolve button alignment issue on mobile"
+git checkout -b fix/short-description
 ```
 
-### 7. Push to Your Fork 🚢
+- Keep changes focused: one fix or feature per pull request.
+- Put shared components in `packages/ui` or `packages/templates`, not in the apps.
+- Add or update tests next to the code you change (Vitest; Jest in `packages/config`).
+- Add a Storybook story for new UI components (`npm run storybook` in the package).
+- Update the docs and add a line under **Unreleased** in [CHANGELOG.md](./CHANGELOG.md).
 
-Push your branch to your GitHub fork:
+## 4. Check it
 
 ```bash
-git push origin issue-name
+npm run lint
+npm test
+npm run build
 ```
 
-### 8. Open a Pull Request (PR) 🔄
+Run `npm run format` to format your code with Prettier. CI runs the same lint, tests and
+builds on every pull request.
 
-Go back to the original **Nexca** repository on GitHub and click the **Compare & pull request** button. Fill out the PR description, linking to the issue you're solving, and submit it for review.
+## 5. Commit
 
-### 9. Review and Collaborate 📝
+We follow [Conventional Commits](https://www.conventionalcommits.org/). Read the
+[commit guidelines](./COMMIT_GUIDELINES.md) first.
 
-Once your PR is open, the maintainers will review it. They may ask for changes or provide feedback. Don't hesitate to engage in the conversation and make any requested updates.
+```bash
+git commit -m "fix(ui): resolve button alignment on mobile"
+```
 
-### 10. Merge and Celebrate 🎉
+## 6. Open a pull request
 
-After approval, your changes will be merged into the main branch. Congrats, you're now a contributor to Nexca! 🎊
+Push your branch to your fork and open a pull request against `main`. Fill in the template,
+link the issue (`Closes #123`) and add screenshots for UI changes. A maintainer will review
+it and may ask for changes.
 
-Happy coding, and thank you for helping Nexca grow! 😊
+## Security
 
-For more information, check out our [Nexca repository](https://github.com/homayounmmdy/Nexca).
+Please report vulnerabilities privately, as described in [SECURITY.md](./SECURITY.md).

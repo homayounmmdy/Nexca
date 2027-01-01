@@ -1,6 +1,6 @@
-# Contributing to Nexca
+# Commit guidelines
 
-Thank you for contributing to this project! To keep our commit history clean, readable, and automated, we strictly follow the **Conventional Commits** specification.
+Thank you for contributing to Nexca! To keep our commit history clean, readable, and automated, we strictly follow the **Conventional Commits** specification.
 
 Please read this guide before making any commits or opening a Pull Request.
 
@@ -19,19 +19,20 @@ Every commit message must follow this structure:
 ### 1. `<type>` (Required)
 
 The type must be one of the following:
-| Type | Description |
-| :--- | :--- |
-| `feat` | A new feature (triggers a `MINOR` version bump) |
-| `fix` | A bug fix (triggers a `PATCH` version bump) |
-| `docs` | Documentation only changes |
-| `style` | Formatting, missing semi-colons, etc. (no code logic change) |
-| `refactor` | Code change that neither fixes a bug nor adds a feature |
-| `perf` | A code change that improves performance |
-| `test` | Adding or correcting tests |
-| `build` | Changes to build system or external dependencies (e.g., npm, webpack) |
-| `ci` | Changes to CI configuration files and scripts |
-| `chore` | Maintenance tasks, updating dev dependencies, etc. |
-| `revert` | Reverts a previous commit |
+
+| Type       | Description                                                           |
+| :--------- | :-------------------------------------------------------------------- |
+| `feat`     | A new feature (triggers a `MINOR` version bump)                       |
+| `fix`      | A bug fix (triggers a `PATCH` version bump)                           |
+| `docs`     | Documentation only changes                                            |
+| `style`    | Formatting, missing semi-colons, etc. (no code logic change)          |
+| `refactor` | Code change that neither fixes a bug nor adds a feature               |
+| `perf`     | A code change that improves performance                               |
+| `test`     | Adding or correcting tests                                            |
+| `build`    | Changes to build system or external dependencies (e.g., npm, webpack) |
+| `ci`       | Changes to CI configuration files and scripts                         |
+| `chore`    | Maintenance tasks, updating dev dependencies, etc.                    |
+| `revert`   | Reverts a previous commit                                             |
 
 ### 2. `<scope>` (Optional but Recommended)
 
